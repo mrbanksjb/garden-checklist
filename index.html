@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PNW Garden &amp; Orchard Seasonal Checklist</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f6f7f4;
+      color: #1e2923;
+    }
+    .task-card {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.18s ease;
+    }
+    .task-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(24, 42, 32, 0.06);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <!-- Header -->
+  <header class="bg-gradient-to-br from-[#233d2e] via-[#2d4f3b] to-[#3a634b] text-white shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-1">
+            <i data-lucide="sprout" class="w-4 h-4"></i>
+            <span>Cottage Lake, WA · Zone 8b</span>
+            <span class="mx-1">•</span>
+            <span id="season-year-badge">Season 2026–2027</span>
+            <span id="sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-emerald-100 border border-white/15 normal-case tracking-normal">
+              <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="sync-label">Saved Locally</span>
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Garden &amp; Orchard Checklist</h1>
+          <p class="text-emerald-100/85 text-sm mt-1">Seasonal master board — check off tasks as you go, sync via GitHub Gist or JSON, and reset each year.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-add-open" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm shadow-sm transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Add Task</span>
+          </button>
+          <button id="btn-sync-open" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/15 transition">
+            <i data-lucide="cloud" class="w-4 h-4"></i>
+            <span>Sync / Backup</span>
+          </button>
+          <button id="btn-export-open" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/15 transition">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copy List</span>
+          </button>
+          <button id="btn-reset-open" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-400/90 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>New Season Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="mt-6 bg-black/20 rounded-xl p-4 border border-white/10">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-sm mb-2">
+          <div class="font-medium text-emerald-50">
+            Overall Progress: <span id="overall-count" class="font-bold text-white">0 / 50</span> completed
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="now-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+              <span id="now-remaining">0</span> Right Now
+            </span>
+            <span id="overall-pct" class="font-bold text-emerald-200">0%</span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
+          <div id="overall-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Controls & Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 mt-6">
+    <!-- Filter & Search Bar -->
+    <div class="bg-white rounded-xl border border-stone-200/90 shadow-sm p-3.5 sm:p-4 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Season Filter Pills -->
+        <div id="filter-pills" class="flex flex-wrap items-center gap-1.5">
+          <button data-filter="all" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[#233d2e] text-white transition">All</button>
+          <button data-filter="now" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Right Now (Nov–Dec)</button>
+          <button data-filter="winter" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Winter (Jan–Feb)</button>
+          <button data-filter="spring" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Spring (Mar–May)</button>
+          <button data-filter="summer" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Summer (Jun–Sep)</button>
+          <button data-filter="projects" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Projects</button>
+          <button data-filter="lawn" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Lawn Only</button>
+        </div>
+
+        <!-- Search & Hide Completed -->
+        <div class="flex items-center gap-2.5">
+          <div class="relative flex-1 md:w-52">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="search-input" type="text" placeholder="Filter tasks..." class="w-full pl-9 pr-3 py-1.5 text-sm bg-stone-50 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" />
+          </div>
+          <label class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-stone-600 cursor-pointer select-none whitespace-nowrap">
+            <input id="hide-completed" type="checkbox" class="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600" />
+            <span>Pending only</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sections Container -->
+    <div id="sections-container" class="space-y-6"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden bg-white rounded-xl border border-stone-200 p-10 text-center">
+      <i data-lucide="check-circle-2" class="w-10 h-10 text-emerald-600 mx-auto mb-2"></i>
+      <h3 class="text-base font-semibold text-stone-800">No matching tasks</h3>
+      <p class="text-sm text-stone-500 mt-1">Try clearing your search filter or unchecking "Pending only".</p>
+    </div>
+  </main>
+
+  <!-- Add Task Modal -->
+  <div id="modal-add" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-stone-900">Add Garden Task</h2>
+        <button id="btn-add-close" type="button" class="text-stone-400 hover:text-stone-600 p-1 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-add-task" class="space-y-4">
+        <div>
+          <label for="input-task-title" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1">Task Description</label>
+          <input id="input-task-title" type="text" required placeholder="e.g., Apply copper spray to espalier apples" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" />
+        </div>
+        <div>
+          <label for="input-task-season" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1">Season / Group</label>
+          <select id="input-task-season" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600">
+            <option value="now">Right Now — Late Fall / Early Winter (Nov–Dec)</option>
+            <option value="winter">Winter Dormant (Jan–Feb)</option>
+            <option value="spring">Spring Prep &amp; Planting (Mar–May)</option>
+            <option value="summer">Summer Care &amp; Harvest (Jun–Sep)</option>
+            <option value="projects">Projects &amp; Infrastructure (Year-Round)</option>
+          </select>
+        </div>
+        <div>
+          <label for="input-task-note" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1">Optional Note</label>
+          <input id="input-task-note" type="text" placeholder="e.g., Target dry 48-hr window" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btn-add-cancel" type="button" class="px-4 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 rounded-lg">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-[#233d2e] hover:bg-[#2d4f3b] rounded-lg">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sync & Backup Modal -->
+  <div id="modal-sync" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-stone-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2 text-emerald-800">
+          <i data-lucide="cloud" class="w-5 h-5"></i>
+          <h2 class="text-lg font-bold text-stone-900">Sync &amp; Backup</h2>
+        </div>
+        <button id="btn-sync-close" type="button" class="text-stone-400 hover:text-stone-600 p-1 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Option A: Automatic GitHub Gist Sync -->
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 mb-4">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-sm font-bold text-stone-900">1. Automatic Cross-Device Sync (Private GitHub Gist)</h3>
+          <span id="gist-status-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200 text-stone-700">Not Configured</span>
+        </div>
+        <p class="text-xs text-stone-600 mb-3">
+          Store your checkmarks in a secret GitHub Gist so your phone and laptop auto-sync without a server. Your token stays strictly in this browser's local storage.
+        </p>
+        <div class="space-y-2.5">
+          <div>
+            <label for="input-gist-token" class="block text-[11px] font-semibold uppercase tracking-wide text-stone-600 mb-1">GitHub Personal Access Token (<code>gist</code> scope)</label>
+            <input id="input-gist-token" type="password" placeholder="ghp_... or github_pat_..." class="w-full px-3 py-1.5 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" />
+          </div>
+          <div>
+            <label for="input-gist-id" class="block text-[11px] font-semibold uppercase tracking-wide text-stone-600 mb-1">Gist ID (leave blank on 1st device to auto-create)</label>
+            <input id="input-gist-id" type="text" placeholder="e.g., a1b2c3d4e5f6..." class="w-full px-3 py-1.5 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="btn-gist-connect" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-[#233d2e] hover:bg-[#2d4f3b] rounded-lg">Save &amp; Sync Now</button>
+            <button id="btn-gist-pull" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium text-stone-700 bg-white border border-stone-300 hover:bg-stone-100 rounded-lg">Pull Latest</button>
+            <button id="btn-gist-disconnect" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg ml-auto">Disconnect</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option B: Manual JSON Export / Import -->
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+        <h3 class="text-sm font-bold text-stone-900 mb-1">2. Manual JSON Backup &amp; Restore</h3>
+        <p class="text-xs text-stone-600 mb-3">Download a portable JSON snapshot of your checkmarks and custom tasks, or restore from a saved file.</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-backup-json" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 rounded-lg">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Export JSON</span>
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 rounded-lg cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span>Import JSON</span>
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Season Modal -->
+  <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2 text-amber-700">
+          <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+          <h2 class="text-lg font-bold text-stone-900">Reset for New Season / Year</h2>
+        </div>
+        <button id="btn-reset-close" type="button" class="text-stone-400 hover:text-stone-600 p-1 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-sm text-stone-600 mb-4">Uncheck tasks to reuse this board for the next growing cycle. Your custom-added tasks stay intact.</p>
+      <div class="space-y-2.5 mb-5">
+        <label class="block text-xs font-semibold uppercase tracking-wide text-stone-600">Scope to Reset</label>
+        <select id="select-reset-scope" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
+          <option value="all">All Seasons (Full Annual Reset &amp; Advance Year)</option>
+          <option value="now">Right Now (Nov–Dec) only</option>
+          <option value="winter">Winter Dormant (Jan–Feb) only</option>
+          <option value="spring">Spring (Mar–May) only</option>
+          <option value="summer">Summer (Jun–Sep) only</option>
+          <option value="projects">Projects &amp; Infrastructure only</option>
+        </select>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="btn-reset-cancel" type="button" class="px-4 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 rounded-lg">Cancel</button>
+        <button id="btn-reset-confirm" type="button" class="px-4 py-2 text-sm font-semibold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg">Reset Selected</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-stone-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">Saved</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pnw_garden_checklist_v1';
+    const GIST_CFG_KEY = 'pnw_garden_gist_cfg_v1';
+    const GIST_FILENAME = 'pnw-garden-checklist-state.json';
+
+    const SEASONS = [
+      {
+        id: 'now',
+        title: 'Right Now — Late Fall / Early Winter (Nov–Dec)',
+        subtitle: 'Active priority: pre-orders, frost shelter & fall bed prep',
+        badgeClass: 'bg-amber-100 text-amber-900 border-amber-200',
+        accentBar: 'bg-amber-500',
+        icon: 'flame'
+      },
+      {
+        id: 'winter',
+        title: 'Winter Dormant (Jan–Feb)',
+        subtitle: 'Structural pruning, soil pH & annual planning',
+        badgeClass: 'bg-sky-100 text-sky-900 border-sky-200',
+        accentBar: 'bg-sky-500',
+        icon: 'snowflake'
+      },
+      {
+        id: 'spring',
+        title: 'Spring Prep & Planting (Mar–May)',
+        subtitle: 'Planting, feeding, disease prevention & grow bag setup',
+        badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+        accentBar: 'bg-emerald-600',
+        icon: 'sprout'
+      },
+      {
+        id: 'summer',
+        title: 'Summer Care & Harvest (Jun–Sep)',
+        subtitle: 'Harvesting & property upkeep',
+        badgeClass: 'bg-lime-100 text-lime-900 border-lime-200',
+        accentBar: 'bg-lime-600',
+        icon: 'sun'
+      },
+      {
+        id: 'projects',
+        title: 'Projects & Infrastructure (Year-Round)',
+        subtitle: 'Multi-season builds & larger yard improvements',
+        badgeClass: 'bg-stone-100 text-stone-800 border-stone-200',
+        accentBar: 'bg-stone-500',
+        icon: 'hammer'
+      }
+    ];
+
+    const DEFAULT_TASKS = [
+      // Right Now (Nov-Dec)
+      { id: 't1', season: 'now', title: 'Order certified Yukon Gold (2 lbs) and Kennebec (2 lbs) seed potatoes', note: 'For 12x 10-gal grow bags (6 bags each, 2 pieces/bag)', checked: false, custom: false },
+      { id: 't2', season: 'now', title: 'Bring trees / asparagus / starter plants inside', note: 'Protect potted olive, figs, white sage & asparagus during freezes', checked: false, custom: false },
+      { id: 't27', season: 'now', title: 'Strawberry bed cleanup and mulching', note: 'Remove dead leaves/runners & mulch crowns (Tillamook, Albion, Hood, Chandler)', checked: false, custom: false },
+      { id: 't3', season: 'now', title: 'Take terracotta into shed', note: 'Prevent freeze-thaw cracking', checked: false, custom: false },
+      { id: 't4', season: 'now', title: 'Bring in insect netting', note: 'Clean and store dry for spring', checked: false, custom: false },
+      { id: 't5', season: 'now', title: 'Clean up vines / old growth', note: 'Sanitize beds to reduce overwintering pests', checked: false, custom: false },
+      { id: 't6', season: 'now', title: 'Cardboard and wood chips', note: 'Sheet mulch paths & beds (keep chips clear of crowns)', checked: false, custom: false },
+      { id: 't7', season: 'now', title: 'Winter cover crop', note: 'Protect bare bed soil over winter', checked: false, custom: false },
+      { id: 't8', season: 'now', title: 'Tulips and other bulbs', note: 'Fall bulb planting in hardware-cloth cages', checked: false, custom: false },
+      { id: 't28', season: 'now', title: 'Wrap 4 hanging strawberry towers with 1.5 oz frost cloth', note: 'Secure sleeves with bungee cords ahead of sub-28°F freezes', checked: false, custom: false },
+      { id: 't29', season: 'now', title: 'Apply fall dormant copper spray to espalier & UFO cherries', note: 'Spray apples, pears & cherries during a dry 24–48 hr window', checked: false, custom: false },
+      { id: 't30', season: 'now', title: 'Cut back potted asparagus ferns to 2 inches', note: 'Trim yellowed/brown stalks & top-dress before shed shelter', checked: false, custom: false },
+      { id: 't31', season: 'now', title: 'Monthly moisture & rodent check on garage figs', note: "Check 'Fignomenal' & 'Olympic' figs; keep olive & 'Mojo' mulberry on pot feet under eaves", checked: false, custom: false },
+      { id: 't32', season: 'now', title: 'Winterize drip irrigation lines & battery timers', note: 'Drain drip tubing/emitters and store timers indoors', checked: false, custom: false },
+      { id: 't33', season: 'now', title: 'Broadcast agricultural lime on caneberry beds', note: 'Blackberries & raspberries only — keep lime away from blueberries', checked: false, custom: false },
+      { id: 't34', season: 'now', title: 'Pull winter shotweed (hairy bittercress) rosettes', note: 'Hand-pull around berry beds before they set seed', checked: false, custom: false },
+
+      // Winter Dormant (Jan-Feb)
+      { id: 't9', season: 'winter', title: 'Prune, fertilize / sulphur blueberries', note: 'Prune Jan–Feb; elemental sulfur only (no lime/aluminum sulfate)', checked: false, custom: false },
+      { id: 't10', season: 'winter', title: 'Prune espalier', note: 'Apples & pears in Jan–Feb dry window; save UFO cherries for Aug', checked: false, custom: false },
+      { id: 't11', season: 'winter', title: 'Prune canes that bore fruit this year', note: 'Remove spent floricanes on blackberries & summer raspberries', checked: false, custom: false },
+      { id: 't12', season: 'winter', title: 'Prune and tie back the Camellia', note: 'Shape after bloom / late winter', checked: false, custom: false },
+      { id: 't13', season: 'winter', title: 'Come up with a garden planning calendar for next year', note: 'Map seed starts, chitting & harvest windows', checked: false, custom: false },
+      { id: 't35', season: 'winter', title: 'Prune Ribes (jostaberry & gooseberry)', note: 'Remove oldest 1/3 of canes in dormancy; aim for 8–10 well-spaced canes', checked: false, custom: false },
+      { id: 't36', season: 'winter', title: 'Snip spent upper tips on everbearing raspberries', note: "Trim fruited tips on 'Heritage', 'Double Gold' & 'Crimson Night' for double crop", checked: false, custom: false },
+
+      // Spring (Mar-May)
+      { id: 't14', season: 'spring', title: 'Start onions', note: 'Early spring seeding / sets', checked: false, custom: false },
+      { id: 't15', season: 'spring', title: 'Sow poppy seeds', note: 'Direct sow in late winter / early spring', checked: false, custom: false },
+      { id: 't16', season: 'spring', title: 'Transplant Forsythia', note: 'Move while dormant or at early bud swell', checked: false, custom: false },
+      { id: 't17', season: 'spring', title: 'Pull out raspberry runners', note: 'Keep canes confined to rows', checked: false, custom: false },
+      { id: 't18', season: 'spring', title: 'Fertilize all plants', note: 'Spring feed for berries, espaliers & potted trees', checked: false, custom: false },
+      { id: 't19', season: 'spring', title: 'Pear rust treatment', note: 'Timed spring fungicide protection on Comice & Bosc pears', checked: false, custom: false },
+      { id: 't20', season: 'spring', title: 'Put barrier under grow bags', note: 'Weed fabric / pavers under potato & berry bags', checked: false, custom: false },
+      { id: 't37', season: 'spring', title: 'Chit, plant & hill grow-bag potatoes', note: 'Late Mar chit; Apr plant 2 pcs/10-gal bag (Yukon Gold & Kennebec); hill twice', checked: false, custom: false },
+
+      // Summer (Jun-Sep)
+      { id: 't21', season: 'summer', title: 'Harvest potatoes', note: 'Yukon Gold in July; Kennebec in Aug–Sept after vine dieback', checked: false, custom: false },
+      { id: 't22', season: 'summer', title: 'Weed whack', note: 'Keep perimeter grass & weeds down', checked: false, custom: false },
+      { id: 't38', season: 'summer', title: 'Summer-prune UFO cherries (July–Aug)', note: "Prune 'White Gold' & 'Black Gold' in late summer to prevent bacterial canker", checked: false, custom: false },
+
+      // Projects & Infrastructure
+      { id: 't23', season: 'projects', title: 'Set-up new garden beds', note: 'Bed framing & soil fill', checked: false, custom: false },
+      { id: 't24', season: 'winter', title: 'Orchard Fruit Cage (Part 1/4): Layout & set perimeter posts', note: 'Tier 1 priority before spring bud break — materials already on hand', checked: false, custom: false },
+      { id: 't48', season: 'winter', title: 'Orchard Fruit Cage (Part 2/4): Top framing, ridge wire & gate', note: 'Connect posts and frame easy walk-in access', checked: false, custom: false },
+      { id: 't49', season: 'spring', title: 'Orchard Fruit Cage (Part 3/4): Install L-shaped hardware cloth skirt & deer walls', note: 'Pin/bury hardware cloth L-apron at base for rabbits/diggers, then tension side deer mesh/fencing above it', checked: false, custom: false },
+      { id: 't50', season: 'spring', title: 'Orchard Fruit Cage (Part 4/4): Hang overhead bird netting', note: 'Install overhead netting after petal fall so bees can pollinate first', checked: false, custom: false },
+      { id: 't25', season: 'projects', title: 'Build hoop covers for melons', note: 'Heat-retention hoops for summer melons', checked: false, custom: false },
+      { id: 't26', season: 'projects', title: 'Cut maple tree', note: 'Tree removal / canopy clearing', checked: false, custom: false },
+
+      // Lawn tasks integrated by season
+      { id: 't39', season: 'now', category: 'lawn', title: 'Lawn: Clear matted leaves & stay off wet/frozen turf', note: 'Prevent snow mold and soil compaction on winter lawn', checked: false, custom: false },
+      { id: 't40', season: 'now', category: 'lawn', title: 'Lawn: Test mid-slope drainage (18-in winter test hole)', note: 'Check water table depth uphill of pooling corner; keep 10 ft from foundation & call 811', checked: false, custom: false },
+      { id: 't41', season: 'spring', category: 'lawn', title: 'Lawn: Edge driveway & front yard garden beds', note: 'Cut crisp 3–4 in trench edge in Mar–Apr while soil is soft; blocks grass & buttercup runners', checked: false, custom: false },
+      { id: 't42', season: 'spring', category: 'lawn', title: 'Lawn: Flatten mole mounds & top-dress uneven spots', note: 'Rake mounds, tamp surface tunnels, and level with compost/sand mix before overseeding', checked: false, custom: false },
+      { id: 't43', season: 'spring', category: 'lawn', title: 'Lawn: Aerate, lime (if pH low) & overseed upper/mid slope', note: 'Target Apr–May; improves drainage and crowds out moss', checked: false, custom: false },
+      { id: 't44', season: 'spring', category: 'lawn', title: 'Lawn: Dig/pull creeping buttercup, dock & dandelion', note: 'Pull runners in moist soil (bag, never compost) or spot-treat May–Jun away from standing water', checked: false, custom: false },
+      { id: 't45', season: 'spring', category: 'lawn', title: "Lawn: Clear Himalayan blackberry & bindweed on neighbor's line", note: 'Dig root crowns / pull bindweed runners & add deep edging or cardboard + wood-chip buffer', checked: false, custom: false },
+      { id: 't46', season: 'summer', category: 'lawn', title: 'Lawn: Build no-dig woodland rain garden in pooling corner', note: 'Dry May–Sep window: smother grass with cardboard + wood chips; plant slough sedge, soft rush, ferns & dogwood', checked: false, custom: false },
+      { id: 't47', season: 'summer', category: 'lawn', title: 'Lawn: Fall renovation — aerate, overseed & raise cut to 3–3.5 in', note: 'Sep–Oct window: overseed thin upper slope and raise mowing height in Oct to shade out moss', checked: false, custom: false }
+    ];
+
+    let state = {
+      year: 2026,
+      filter: 'all',
+      search: '',
+      hideCompleted: false,
+      tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS))
+    };
+
+    let gistConfig = { token: '', gistId: '' };
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      if (!dot || !label) return;
+      if (mode === 'synced') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+      } else if (mode === 'saving') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse';
+      } else if (mode === 'error') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400';
+      } else {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300';
+      }
+      label.textContent = text;
+    }
+
+    function updateGistModalStatus() {
+      const pill = document.getElementById('gist-status-pill');
+      if (!pill) return;
+      if (gistConfig.token && gistConfig.gistId) {
+        pill.textContent = 'Connected (' + gistConfig.gistId.slice(0, 7) + '…)';
+        pill.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      } else if (gistConfig.token) {
+        pill.textContent = 'Token Ready';
+        pill.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+      } else {
+        pill.textContent = 'Not Configured';
+        pill.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200 text-stone-700';
+      }
+    }
+
+    function mergeTasks(savedYear, savedTasks) {
+      state.year = savedYear || 2026;
+      const checkedById = new Map(savedTasks.map(t => [t.id, !!t.checked]));
+      const syncedDefaults = DEFAULT_TASKS.map(d => ({
+        ...d,
+        checked: checkedById.has(d.id) ? checkedById.get(d.id) : d.checked
+      }));
+      const customTasks = savedTasks.filter(t => t.custom);
+      state.tasks = [...customTasks, ...syncedDefaults];
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.tasks)) {
+            mergeTasks(parsed.year, parsed.tasks);
+          }
+        }
+        const cfgRaw = localStorage.getItem(GIST_CFG_KEY);
+        if (cfgRaw) {
+          const cfg = JSON.parse(cfgRaw);
+          if (cfg && typeof cfg === 'object') {
+            gistConfig = { token: cfg.token || '', gistId: cfg.gistId || '' };
+          }
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          year: state.year,
+          tasks: state.tasks,
+          updated_at: new Date().toISOString()
+        }));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function saveGistConfig() {
+      try {
+        localStorage.setItem(GIST_CFG_KEY, JSON.stringify(gistConfig));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+      updateGistModalStatus();
+    }
+
+    async function pullFromGist(silent = false) {
+      if (!gistConfig.token || !gistConfig.gistId) return false;
+      setSyncStatus('saving', 'Syncing Gist...');
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistConfig.gistId)}`, {
+          headers: {
+            'Authorization': `Bearer ${gistConfig.token}`,
+            'Accept': 'application/vnd.github+json'
+          },
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const gist = await res.json();
+        const fileObj = gist.files && gist.files[GIST_FILENAME];
+        if (fileObj && fileObj.content) {
+          const parsed = JSON.parse(fileObj.content);
+          if (parsed && Array.isArray(parsed.tasks)) {
+            mergeTasks(parsed.year, parsed.tasks);
+            saveLocalState();
+            render();
+          }
+        }
+        setSyncStatus('synced', 'Gist Synced');
+        if (!silent) showToast('Pulled latest from GitHub Gist');
+        return true;
+      } catch (err) {
+        setSyncStatus('error', 'Gist Sync Error');
+        if (!silent) showToast('Could not pull from Gist — check token & Gist ID');
+        return false;
+      }
+    }
+
+    async function pushToGist(silent = true) {
+      if (!gistConfig.token) {
+        setSyncStatus('local', 'Saved Locally');
+        return false;
+      }
+      setSyncStatus('saving', 'Saving to Gist...');
+      const content = JSON.stringify({
+        year: state.year,
+        tasks: state.tasks,
+        updated_at: new Date().toISOString()
+      }, null, 2);
+
+      try {
+        if (!gistConfig.gistId) {
+          // Create a new secret Gist automatically
+          const res = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${gistConfig.token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              description: 'PNW Garden & Orchard Checklist State',
+              public: false,
+              files: {
+                [GIST_FILENAME]: { content }
+              }
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const created = await res.json();
+          gistConfig.gistId = created.id;
+          document.getElementById('input-gist-id').value = created.id;
+          saveGistConfig();
+        } else {
+          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistConfig.gistId)}`, {
+            method: 'PATCH',
+            headers: {
+              'Authorization': `Bearer ${gistConfig.token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              files: {
+                [GIST_FILENAME]: { content }
+              }
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        }
+        setSyncStatus('synced', 'Gist Synced');
+        if (!silent) showToast('Synced to GitHub Gist');
+        return true;
+      } catch (err) {
+        setSyncStatus('error', 'Gist Offline (Saved Locally)');
+        if (!silent) showToast('Gist sync failed — check token permissions');
+        return false;
+      }
+    }
+
+    function persistChange() {
+      saveLocalState();
+      pushToGist(true);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function render() {
+      const total = state.tasks.length;
+      const done = state.tasks.filter(t => t.checked).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const nowRemaining = state.tasks.filter(t => t.season === 'now' && !t.checked).length;
+
+      document.getElementById('season-year-badge').textContent = `Season ${state.year}–${state.year + 1}`;
+      document.getElementById('overall-count').textContent = `${done} / ${total}`;
+      document.getElementById('overall-pct').textContent = `${pct}%`;
+      document.getElementById('overall-bar').style.width = `${pct}%`;
+      document.getElementById('now-remaining').textContent = nowRemaining;
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === state.filter;
+        btn.className = active
+          ? 'filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[#233d2e] text-white transition'
+          : 'filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
+      });
+
+      const container = document.getElementById('sections-container');
+      const query = state.search.trim().toLowerCase();
+      let renderedAny = false;
+      let html = '';
+
+      SEASONS.forEach(season => {
+        if (state.filter !== 'all' && state.filter !== 'lawn' && state.filter !== season.id) return;
+
+        const allInSeason = state.tasks.filter(t => {
+          if (t.season !== season.id) return false;
+          if (state.filter === 'lawn' && t.category !== 'lawn') return false;
+          return true;
+        });
+        if (state.filter === 'lawn' && allInSeason.length === 0) return;
+
+        const seasonDone = allInSeason.filter(t => t.checked).length;
+        const seasonPct = allInSeason.length > 0 ? Math.round((seasonDone / allInSeason.length) * 100) : 0;
+
+        const visible = allInSeason.filter(t => {
+          if (state.hideCompleted && t.checked) return false;
+          if (query) {
+            const hay = `${t.title} ${t.note || ''}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        if (visible.length === 0 && (query || state.hideCompleted)) return;
+        renderedAny = true;
+
+        html += `
+          <section class="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-stone-50/60">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-md border ${season.badgeClass}">
+                    <i data-lucide="${season.icon}" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <h2 class="text-base sm:text-lg font-bold text-stone-900">${escapeHtml(season.title)}</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-500 mt-0.5 ml-8">${escapeHtml(season.subtitle)}</p>
+              </div>
+              <div class="flex items-center gap-3 ml-8 sm:ml-0">
+                <div class="text-xs font-semibold text-stone-600 whitespace-nowrap">${seasonDone} / ${allInSeason.length}</div>
+                <div class="w-24 h-2 bg-stone-200 rounded-full overflow-hidden">
+                  <div class="h-full ${season.accentBar} rounded-full transition-all duration-300" style="width: ${seasonPct}%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="divide-y divide-stone-100">
+              ${visible.length === 0 ? `
+                <div class="p-6 text-center text-sm text-stone-400">No tasks in this section yet.</div>
+              ` : visible.map(task => `
+                <div class="task-card px-5 py-3.5 flex items-start justify-between gap-3 ${task.checked ? 'bg-stone-50/70 opacity-65' : 'bg-white'}">
+                  <label class="flex items-start gap-3.5 cursor-pointer flex-1 select-none">
+                    <input
+                      type="checkbox"
+                      data-toggle-id="${escapeHtml(task.id)}"
+                      ${task.checked ? 'checked' : ''}
+                      class="mt-0.5 w-5 h-5 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600 cursor-pointer shrink-0"
+                    />
+                    <div class="min-w-0">
+                      <div class="text-sm sm:text-[15px] font-medium ${task.checked ? 'line-through text-stone-500' : 'text-stone-900'}">
+                        ${escapeHtml(task.title)}
+                      </div>
+                      ${task.note ? `<div class="text-xs text-stone-500 mt-0.5">${escapeHtml(task.note)}</div>` : ''}
+                    </div>
+                  </label>
+                  ${task.custom ? `
+                    <button type="button" data-delete-id="${escapeHtml(task.id)}" title="Remove custom task" class="text-stone-400 hover:text-red-600 p-1 rounded-md transition shrink-0">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+      document.getElementById('empty-state').classList.toggle('hidden', renderedAny);
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // Event Delegation for checkboxes & delete buttons
+    document.getElementById('sections-container').addEventListener('change', (e) => {
+      const id = e.target.getAttribute('data-toggle-id');
+      if (!id) return;
+      const task = state.tasks.find(t => t.id === id);
+      if (task) {
+        task.checked = e.target.checked;
+        render();
+        persistChange();
+      }
+    });
+
+    document.getElementById('sections-container').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-delete-id]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-delete-id');
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      render();
+      persistChange();
+      showToast('Custom task removed');
+    });
+
+    // Filter pills
+    document.getElementById('filter-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      state.filter = btn.getAttribute('data-filter');
+      render();
+    });
+
+    // Search & Pending Only
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById('hide-completed').addEventListener('change', (e) => {
+      state.hideCompleted = e.target.checked;
+      render();
+    });
+
+    // Add Task Modal
+    const modalAdd = document.getElementById('modal-add');
+    document.getElementById('btn-add-open').addEventListener('click', () => {
+      modalAdd.classList.remove('hidden');
+      document.getElementById('input-task-title').focus();
+    });
+    ['btn-add-close', 'btn-add-cancel'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => modalAdd.classList.add('hidden'));
+    });
+
+    document.getElementById('form-add-task').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('input-task-title').value.trim();
+      const season = document.getElementById('input-task-season').value;
+      const note = document.getElementById('input-task-note').value.trim();
+      if (!title) return;
+
+      state.tasks.unshift({
+        id: 'custom_' + Date.now(),
+        season,
+        title,
+        note,
+        checked: false,
+        custom: true
+      });
+      render();
+      persistChange();
+      e.target.reset();
+      modalAdd.classList.add('hidden');
+      showToast('Task added');
+    });
+
+    // Sync & Backup Modal
+    const modalSync = document.getElementById('modal-sync');
+    document.getElementById('btn-sync-open').addEventListener('click', () => {
+      document.getElementById('input-gist-token').value = gistConfig.token;
+      document.getElementById('input-gist-id').value = gistConfig.gistId;
+      updateGistModalStatus();
+      modalSync.classList.remove('hidden');
+    });
+    document.getElementById('btn-sync-close').addEventListener('click', () => modalSync.classList.add('hidden'));
+
+    document.getElementById('btn-gist-connect').addEventListener('click', async () => {
+      const token = document.getElementById('input-gist-token').value.trim();
+      const gistId = document.getElementById('input-gist-id').value.trim();
+      if (!token) {
+        showToast('Enter a GitHub Personal Access Token first');
+        return;
+      }
+      gistConfig = { token, gistId };
+      saveGistConfig();
+      if (gistId) {
+        await pullFromGist(false);
+      } else {
+        await pushToGist(false);
+      }
+    });
+
+    document.getElementById('btn-gist-pull').addEventListener('click', async () => {
+      await pullFromGist(false);
+    });
+
+    document.getElementById('btn-gist-disconnect').addEventListener('click', () => {
+      gistConfig = { token: '', gistId: '' };
+      document.getElementById('input-gist-token').value = '';
+      document.getElementById('input-gist-id').value = '';
+      saveGistConfig();
+      setSyncStatus('local', 'Saved Locally');
+      showToast('Disconnected from GitHub Gist');
+    });
+
+    // JSON Export / Import
+    document.getElementById('btn-backup-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ year: state.year, tasks: state.tasks }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `garden-checklist-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSON backup exported');
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || !Array.isArray(parsed.tasks)) throw new Error('Invalid format');
+          mergeTasks(parsed.year, parsed.tasks);
+          render();
+          persistChange();
+          modalSync.classList.add('hidden');
+          showToast('Checklist restored from JSON');
+        } catch (err) {
+          showToast('Invalid JSON backup file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Reset Modal
+    const modalReset = document.getElementById('modal-reset');
+    document.getElementById('btn-reset-open').addEventListener('click', () => modalReset.classList.remove('hidden'));
+    ['btn-reset-close', 'btn-reset-cancel'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => modalReset.classList.add('hidden'));
+    });
+
+    document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+      const scope = document.getElementById('select-reset-scope').value;
+      state.tasks.forEach(t => {
+        if (scope === 'all' || t.season === scope) {
+          t.checked = false;
+        }
+      });
+      if (scope === 'all') {
+        state.year += 1;
+      }
+      render();
+      persistChange();
+      modalReset.classList.add('hidden');
+      showToast(scope === 'all' ? `Reset for Season ${state.year}–${state.year + 1}` : 'Season tasks reset');
+    });
+
+    // Copy Markdown Summary
+    document.getElementById('btn-export-open').addEventListener('click', () => {
+      const lines = [`Garden & Orchard Checklist (${state.year}–${state.year + 1})`, ''];
+      SEASONS.forEach(s => {
+        const items = state.tasks.filter(t => t.season === s.id);
+        if (!items.length) return;
+        lines.push(`## ${s.title}`);
+        items.forEach(t => {
+          lines.push(`${t.checked ? '[x]' : '[ ]'} ${t.title}${t.note ? ` — ${t.note}` : ''}`);
+        });
+        lines.push('');
+      });
+      const text = lines.join('
+');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Checklist copied to clipboard');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Checklist copied to clipboard');
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Boot
+    loadLocalState();
+    render();
+    if (gistConfig.token && gistConfig.gistId) {
+      pullFromGist(true);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && gistConfig.token && gistConfig.gistId) {
+        pullFromGist(true);
+      }
+    });
+  </script>
+</body>
+</html>
