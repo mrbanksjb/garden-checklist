@@ -305,7 +305,6 @@
     ];
 
     const DEFAULT_TASKS = [
-      // Right Now (Nov-Dec)
       { id: 't1', season: 'now', title: 'Order certified Yukon Gold (2 lbs) and Kennebec (2 lbs) seed potatoes', note: 'For 12x 10-gal grow bags (6 bags each, 2 pieces/bag)', checked: false, custom: false },
       { id: 't2', season: 'now', title: 'Bring trees / asparagus / starter plants inside', note: 'Protect potted olive, figs, white sage & asparagus during freezes', checked: false, custom: false },
       { id: 't27', season: 'now', title: 'Strawberry bed cleanup and mulching', note: 'Remove dead leaves/runners & mulch crowns (Tillamook, Albion, Hood, Chandler)', checked: false, custom: false },
@@ -323,7 +322,6 @@
       { id: 't33', season: 'now', title: 'Broadcast agricultural lime on caneberry beds', note: 'Blackberries & raspberries only — keep lime away from blueberries', checked: false, custom: false },
       { id: 't34', season: 'now', title: 'Pull winter shotweed (hairy bittercress) rosettes', note: 'Hand-pull around berry beds before they set seed', checked: false, custom: false },
 
-      // Winter Dormant (Jan-Feb)
       { id: 't9', season: 'winter', title: 'Prune, fertilize / sulphur blueberries', note: 'Prune Jan–Feb; elemental sulfur only (no lime/aluminum sulfate)', checked: false, custom: false },
       { id: 't10', season: 'winter', title: 'Prune espalier', note: 'Apples & pears in Jan–Feb dry window; save UFO cherries for Aug', checked: false, custom: false },
       { id: 't11', season: 'winter', title: 'Prune canes that bore fruit this year', note: 'Remove spent floricanes on blackberries & summer raspberries', checked: false, custom: false },
@@ -332,7 +330,6 @@
       { id: 't35', season: 'winter', title: 'Prune Ribes (jostaberry & gooseberry)', note: 'Remove oldest 1/3 of canes in dormancy; aim for 8–10 well-spaced canes', checked: false, custom: false },
       { id: 't36', season: 'winter', title: 'Snip spent upper tips on everbearing raspberries', note: "Trim fruited tips on 'Heritage', 'Double Gold' & 'Crimson Night' for double crop", checked: false, custom: false },
 
-      // Spring (Mar-May)
       { id: 't14', season: 'spring', title: 'Start onions', note: 'Early spring seeding / sets', checked: false, custom: false },
       { id: 't15', season: 'spring', title: 'Sow poppy seeds', note: 'Direct sow in late winter / early spring', checked: false, custom: false },
       { id: 't16', season: 'spring', title: 'Transplant Forsythia', note: 'Move while dormant or at early bud swell', checked: false, custom: false },
@@ -342,12 +339,10 @@
       { id: 't20', season: 'spring', title: 'Put barrier under grow bags', note: 'Weed fabric / pavers under potato & berry bags', checked: false, custom: false },
       { id: 't37', season: 'spring', title: 'Chit, plant & hill grow-bag potatoes', note: 'Late Mar chit; Apr plant 2 pcs/10-gal bag (Yukon Gold & Kennebec); hill twice', checked: false, custom: false },
 
-      // Summer (Jun-Sep)
       { id: 't21', season: 'summer', title: 'Harvest potatoes', note: 'Yukon Gold in July; Kennebec in Aug–Sept after vine dieback', checked: false, custom: false },
       { id: 't22', season: 'summer', title: 'Weed whack', note: 'Keep perimeter grass & weeds down', checked: false, custom: false },
       { id: 't38', season: 'summer', title: 'Summer-prune UFO cherries (July–Aug)', note: "Prune 'White Gold' & 'Black Gold' in late summer to prevent bacterial canker", checked: false, custom: false },
 
-      // Projects & Infrastructure
       { id: 't23', season: 'projects', title: 'Set-up new garden beds', note: 'Bed framing & soil fill', checked: false, custom: false },
       { id: 't24', season: 'winter', title: 'Orchard Fruit Cage (Part 1/4): Layout & set perimeter posts', note: 'Tier 1 priority before spring bud break — materials already on hand', checked: false, custom: false },
       { id: 't48', season: 'winter', title: 'Orchard Fruit Cage (Part 2/4): Top framing, ridge wire & gate', note: 'Connect posts and frame easy walk-in access', checked: false, custom: false },
@@ -356,7 +351,6 @@
       { id: 't25', season: 'projects', title: 'Build hoop covers for melons', note: 'Heat-retention hoops for summer melons', checked: false, custom: false },
       { id: 't26', season: 'projects', title: 'Cut maple tree', note: 'Tree removal / canopy clearing', checked: false, custom: false },
 
-      // Lawn tasks integrated by season
       { id: 't39', season: 'now', category: 'lawn', title: 'Lawn: Clear matted leaves & stay off wet/frozen turf', note: 'Prevent snow mold and soil compaction on winter lawn', checked: false, custom: false },
       { id: 't40', season: 'now', category: 'lawn', title: 'Lawn: Test mid-slope drainage (18-in winter test hole)', note: 'Check water table depth uphill of pooling corner; keep 10 ft from foundation & call 811', checked: false, custom: false },
       { id: 't41', season: 'spring', category: 'lawn', title: 'Lawn: Edge driveway & front yard garden beds', note: 'Cut crisp 3–4 in trench edge in Mar–Apr while soil is soft; blocks grass & buttercup runners', checked: false, custom: false },
@@ -436,9 +430,7 @@
             gistConfig = { token: cfg.token || '', gistId: cfg.gistId || '' };
           }
         }
-      } catch (e) {
-        // Ignore storage restrictions
-      }
+      } catch (e) {}
     }
 
     function saveLocalState() {
@@ -448,17 +440,13 @@
           tasks: state.tasks,
           updated_at: new Date().toISOString()
         }));
-      } catch (e) {
-        // Ignore storage restrictions
-      }
+      } catch (e) {}
     }
 
     function saveGistConfig() {
       try {
         localStorage.setItem(GIST_CFG_KEY, JSON.stringify(gistConfig));
-      } catch (e) {
-        // Ignore storage restrictions
-      }
+      } catch (e) {}
       updateGistModalStatus();
     }
 
@@ -508,7 +496,6 @@
 
       try {
         if (!gistConfig.gistId) {
-          // Create a new secret Gist automatically
           const res = await fetch('https://api.github.com/gists', {
             method: 'POST',
             headers: {
@@ -685,7 +672,6 @@
       }
     }
 
-    // Event Delegation for checkboxes & delete buttons
     document.getElementById('sections-container').addEventListener('change', (e) => {
       const id = e.target.getAttribute('data-toggle-id');
       if (!id) return;
@@ -707,7 +693,6 @@
       showToast('Custom task removed');
     });
 
-    // Filter pills
     document.getElementById('filter-pills').addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-pill');
       if (!btn) return;
@@ -715,7 +700,6 @@
       render();
     });
 
-    // Search & Pending Only
     document.getElementById('search-input').addEventListener('input', (e) => {
       state.search = e.target.value;
       render();
@@ -726,7 +710,6 @@
       render();
     });
 
-    // Add Task Modal
     const modalAdd = document.getElementById('modal-add');
     document.getElementById('btn-add-open').addEventListener('click', () => {
       modalAdd.classList.remove('hidden');
@@ -758,7 +741,6 @@
       showToast('Task added');
     });
 
-    // Sync & Backup Modal
     const modalSync = document.getElementById('modal-sync');
     document.getElementById('btn-sync-open').addEventListener('click', () => {
       document.getElementById('input-gist-token').value = gistConfig.token;
@@ -797,7 +779,6 @@
       showToast('Disconnected from GitHub Gist');
     });
 
-    // JSON Export / Import
     document.getElementById('btn-backup-json').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify({ year: state.year, tasks: state.tasks }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -832,7 +813,6 @@
       e.target.value = '';
     });
 
-    // Reset Modal
     const modalReset = document.getElementById('modal-reset');
     document.getElementById('btn-reset-open').addEventListener('click', () => modalReset.classList.remove('hidden'));
     ['btn-reset-close', 'btn-reset-cancel'].forEach(id => {
@@ -855,7 +835,6 @@
       showToast(scope === 'all' ? `Reset for Season ${state.year}–${state.year + 1}` : 'Season tasks reset');
     });
 
-    // Copy Markdown Summary
     document.getElementById('btn-export-open').addEventListener('click', () => {
       const lines = [`Garden & Orchard Checklist (${state.year}–${state.year + 1})`, ''];
       SEASONS.forEach(s => {
@@ -895,7 +874,6 @@
       document.body.removeChild(ta);
     }
 
-    // Boot
     loadLocalState();
     render();
     if (gistConfig.token && gistConfig.gistId) {
