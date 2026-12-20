@@ -846,8 +846,7 @@
         });
         lines.push('');
       });
-      const text = lines.join('
-');
+      const text = lines.join('\n');
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
