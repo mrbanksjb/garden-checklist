@@ -105,6 +105,41 @@
   textarea::placeholder {
     color: #7d8f84 !important;
   }
+
+/* Distinct surface & left accent for section headers */
+  section > div:first-child {
+    background-color: #24332a !important;
+    border-bottom: 1px solid #3a5244 !important;
+    border-left: 4px solid #68b684 !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  /* Stronger section header typography */
+  section h2,
+  section h3 {
+    font-size: 1.15rem !important;
+    letter-spacing: 0.015em !important;
+    color: #9de0b2 !important;
+  }
+
+  /* Softer contrast for the section subtitle */
+  section > div:first-child p {
+    color: #a8bdb1 !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* Make the section progress bar track visible again */
+  section > div:first-child .rounded-full {
+    background-color: #141c17 !important;
+    border: 1px solid #3a5244 !important;
+  }
+
+  /* Slightly tone down task title brightness so headers lead the eye */
+  section label,
+  section .font-medium {
+    color: #dce5e0 !important;
+  }  
 </style>
 </head>
 <body class="min-h-screen pb-16">
