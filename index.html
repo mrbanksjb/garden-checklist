@@ -23,6 +23,79 @@
       box-shadow: 0 4px 12px rgba(24, 42, 32, 0.06);
     }
   </style>
+  <style>
+  /* Base dark theme */
+  body {
+    background-color: #111613 !important;
+    color: #e5ece8 !important;
+  }
+
+  /* Override Tailwind light surfaces */
+  .bg-white,
+  .bg-gray-50,
+  .bg-slate-50,
+  .bg-stone-50 {
+    background-color: #1b241f !important;
+    color: #e5ece8 !important;
+    border-color: #2f3f36 !important;
+  }
+
+  .bg-gray-100,
+  .bg-slate-100,
+  .bg-stone-100 {
+    background-color: #243029 !important;
+    color: #e5ece8 !important;
+  }
+
+  /* Borders & dividers */
+  .border,
+  .border-gray-200,
+  .border-slate-200,
+  .border-stone-200,
+  .divide-y > * {
+    border-color: #2f3f36 !important;
+  }
+
+  /* Text colors */
+  .text-gray-900,
+  .text-slate-900,
+  .text-gray-800,
+  .text-slate-800 {
+    color: #f0f5f2 !important;
+  }
+
+  .text-gray-700,
+  .text-slate-700,
+  .text-gray-600,
+  .text-slate-600 {
+    color: #c2cfc7 !important;
+  }
+
+  .text-gray-500,
+  .text-slate-500 {
+    color: #93a39a !important;
+  }
+
+  /* Inputs, textareas & selects (filter box & modals) */
+  input,
+  textarea,
+  select {
+    background-color: #111613 !important;
+    color: #f0f5f2 !important;
+    border-color: #3a4d42 !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #7d8f84 !important;
+  }
+
+  /* Keep modal backdrops dark */
+  #modal-add,
+  #modal-sync {
+    color: #e5ece8;
+  }
+</style>
 </head>
 <body class="min-h-screen pb-16">
   <!-- Header -->
