@@ -422,70 +422,14 @@
       }
     ];
 
-    const DEFAULT_TASKS = [
-      { id: 't1', season: 'now', title: 'Order certified Yukon Gold (2 lbs) and Kennebec (2 lbs) seed potatoes', note: 'For 12x 10-gal grow bags (6 bags each, 2 pieces/bag)', checked: false, custom: false },
-      { id: 't2', season: 'now', title: 'Bring trees / asparagus / starter plants inside', note: 'Protect potted olive, figs, white sage & asparagus during freezes', checked: false, custom: false },
-      { id: 't27', season: 'now', title: 'Strawberry bed cleanup and mulching', note: 'Remove dead leaves/runners & mulch crowns (Tillamook, Albion, Hood, Chandler)', checked: false, custom: false },
-      { id: 't3', season: 'now', title: 'Take terracotta into shed', note: 'Prevent freeze-thaw cracking', checked: false, custom: false },
-      { id: 't4', season: 'now', title: 'Bring in insect netting', note: 'Clean and store dry for spring', checked: false, custom: false },
-      { id: 't5', season: 'now', title: 'Clean up vines / old growth', note: 'Sanitize beds to reduce overwintering pests', checked: false, custom: false },
-      { id: 't6', season: 'now', title: 'Cardboard and wood chips', note: 'Sheet mulch paths & beds (keep chips clear of crowns)', checked: false, custom: false },
-      { id: 't7', season: 'now', title: 'Winter cover crop', note: 'Protect bare bed soil over winter', checked: false, custom: false },
-      { id: 't8', season: 'now', title: 'Tulips and other bulbs', note: 'Fall bulb planting in hardware-cloth cages', checked: false, custom: false },
-      { id: 't28', season: 'now', title: 'Wrap 4 hanging strawberry towers with 1.5 oz frost cloth', note: 'Secure sleeves with bungee cords ahead of sub-28°F freezes', checked: false, custom: false },
-      { id: 't29', season: 'now', title: 'Apply fall dormant copper spray to espalier & UFO cherries', note: 'Spray apples, pears & cherries during a dry 24–48 hr window', checked: false, custom: false },
-      { id: 't30', season: 'now', title: 'Cut back potted asparagus ferns to 2 inches', note: 'Trim yellowed/brown stalks & top-dress before shed shelter', checked: false, custom: false },
-      { id: 't31', season: 'now', title: 'Monthly moisture & rodent check on garage figs', note: "Check 'Fignomenal' & 'Olympic' figs; keep olive & 'Mojo' mulberry on pot feet under eaves", checked: false, custom: false },
-      { id: 't32', season: 'now', title: 'Winterize drip irrigation lines & battery timers', note: 'Drain drip tubing/emitters and store timers indoors', checked: false, custom: false },
-      { id: 't33', season: 'now', title: 'Broadcast agricultural lime on caneberry beds', note: 'Blackberries & raspberries only — keep lime away from blueberries', checked: false, custom: false },
-      { id: 't34', season: 'now', title: 'Pull winter shotweed (hairy bittercress) rosettes', note: 'Hand-pull around berry beds before they set seed', checked: false, custom: false },
-
-      { id: 't9', season: 'winter', title: 'Prune, fertilize / sulphur blueberries', note: 'Prune Jan–Feb; elemental sulfur only (no lime/aluminum sulfate)', checked: false, custom: false },
-      { id: 't10', season: 'winter', title: 'Prune espalier', note: 'Apples & pears in Jan–Feb dry window; save UFO cherries for Aug', checked: false, custom: false },
-      { id: 't11', season: 'winter', title: 'Prune canes that bore fruit this year', note: 'Remove spent floricanes on blackberries & summer raspberries', checked: false, custom: false },
-      { id: 't12', season: 'winter', title: 'Prune and tie back the Camellia', note: 'Shape after bloom / late winter', checked: false, custom: false },
-      { id: 't13', season: 'winter', title: 'Come up with a garden planning calendar for next year', note: 'Map seed starts, chitting & harvest windows', checked: false, custom: false },
-      { id: 't35', season: 'winter', title: 'Prune Ribes (jostaberry & gooseberry)', note: 'Remove oldest 1/3 of canes in dormancy; aim for 8–10 well-spaced canes', checked: false, custom: false },
-      { id: 't36', season: 'winter', title: 'Snip spent upper tips on everbearing raspberries', note: "Trim fruited tips on 'Heritage', 'Double Gold' & 'Crimson Night' for double crop", checked: false, custom: false },
-
-      { id: 't14', season: 'spring', title: 'Start onions', note: 'Early spring seeding / sets', checked: false, custom: false },
-      { id: 't15', season: 'spring', title: 'Sow poppy seeds', note: 'Direct sow in late winter / early spring', checked: false, custom: false },
-      { id: 't16', season: 'spring', title: 'Transplant Forsythia', note: 'Move while dormant or at early bud swell', checked: false, custom: false },
-      { id: 't17', season: 'spring', title: 'Pull out raspberry runners', note: 'Keep canes confined to rows', checked: false, custom: false },
-      { id: 't18', season: 'spring', title: 'Fertilize all plants', note: 'Spring feed for berries, espaliers & potted trees', checked: false, custom: false },
-      { id: 't19', season: 'spring', title: 'Pear rust treatment', note: 'Timed spring fungicide protection on Comice & Bosc pears', checked: false, custom: false },
-      { id: 't20', season: 'spring', title: 'Put barrier under grow bags', note: 'Weed fabric / pavers under potato & berry bags', checked: false, custom: false },
-      { id: 't37', season: 'spring', title: 'Chit, plant & hill grow-bag potatoes', note: 'Late Mar chit; Apr plant 2 pcs/10-gal bag (Yukon Gold & Kennebec); hill twice', checked: false, custom: false },
-
-      { id: 't21', season: 'summer', title: 'Harvest potatoes', note: 'Yukon Gold in July; Kennebec in Aug–Sept after vine dieback', checked: false, custom: false },
-      { id: 't22', season: 'summer', title: 'Weed whack', note: 'Keep perimeter grass & weeds down', checked: false, custom: false },
-      { id: 't38', season: 'summer', title: 'Summer-prune UFO cherries (July–Aug)', note: "Prune 'White Gold' & 'Black Gold' in late summer to prevent bacterial canker", checked: false, custom: false },
-
-      { id: 't23', season: 'projects', title: 'Set-up new garden beds', note: 'Bed framing & soil fill', checked: false, custom: false },
-      { id: 't24', season: 'winter', title: 'Orchard Fruit Cage (Part 1/4): Layout & set perimeter posts', note: 'Tier 1 priority before spring bud break — materials already on hand', checked: false, custom: false },
-      { id: 't48', season: 'winter', title: 'Orchard Fruit Cage (Part 2/4): Top framing, ridge wire & gate', note: 'Connect posts and frame easy walk-in access', checked: false, custom: false },
-      { id: 't49', season: 'spring', title: 'Orchard Fruit Cage (Part 3/4): Install L-shaped hardware cloth skirt & deer walls', note: 'Pin/bury hardware cloth L-apron at base for rabbits/diggers, then tension side deer mesh/fencing above it', checked: false, custom: false },
-      { id: 't50', season: 'spring', title: 'Orchard Fruit Cage (Part 4/4): Hang overhead bird netting', note: 'Install overhead netting after petal fall so bees can pollinate first', checked: false, custom: false },
-      { id: 't25', season: 'projects', title: 'Build hoop covers for melons', note: 'Heat-retention hoops for summer melons', checked: false, custom: false },
-      { id: 't26', season: 'projects', title: 'Cut maple tree', note: 'Tree removal / canopy clearing', checked: false, custom: false },
-
-      { id: 't39', season: 'now', category: 'lawn', title: 'Lawn: Clear matted leaves & stay off wet/frozen turf', note: 'Prevent snow mold and soil compaction on winter lawn', checked: false, custom: false },
-      { id: 't40', season: 'now', category: 'lawn', title: 'Lawn: Test mid-slope drainage (18-in winter test hole)', note: 'Check water table depth uphill of pooling corner; keep 10 ft from foundation & call 811', checked: false, custom: false },
-      { id: 't41', season: 'spring', category: 'lawn', title: 'Lawn: Edge driveway & front yard garden beds', note: 'Cut crisp 3–4 in trench edge in Mar–Apr while soil is soft; blocks grass & buttercup runners', checked: false, custom: false },
-      { id: 't42', season: 'spring', category: 'lawn', title: 'Lawn: Flatten mole mounds & top-dress uneven spots', note: 'Rake mounds, tamp surface tunnels, and level with compost/sand mix before overseeding', checked: false, custom: false },
-      { id: 't43', season: 'spring', category: 'lawn', title: 'Lawn: Aerate, lime (if pH low) & overseed upper/mid slope', note: 'Target Apr–May; improves drainage and crowds out moss', checked: false, custom: false },
-      { id: 't44', season: 'spring', category: 'lawn', title: 'Lawn: Dig/pull creeping buttercup, dock & dandelion', note: 'Pull runners in moist soil (bag, never compost) or spot-treat May–Jun away from standing water', checked: false, custom: false },
-      { id: 't45', season: 'spring', category: 'lawn', title: "Lawn: Clear Himalayan blackberry & bindweed on neighbor's line", note: 'Dig root crowns / pull bindweed runners & add deep edging or cardboard + wood-chip buffer', checked: false, custom: false },
-      { id: 't46', season: 'summer', category: 'lawn', title: 'Lawn: Build no-dig woodland rain garden in pooling corner', note: 'Dry May–Sep window: smother grass with cardboard + wood chips; plant slough sedge, soft rush, ferns & dogwood', checked: false, custom: false },
-      { id: 't47', season: 'summer', category: 'lawn', title: 'Lawn: Fall renovation — aerate, overseed & raise cut to 3–3.5 in', note: 'Sep–Oct window: overseed thin upper slope and raise mowing height in Oct to shade out moss', checked: false, custom: false }
-    ];
+    let DEFAULT_TASKS = [];
 
     let state = {
       year: 2026,
       filter: 'all',
       search: '',
       hideCompleted: false,
-      tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS))
+      tasks: []
     };
 
     let gistConfig = { token: '', gistId: '' };
@@ -991,11 +935,38 @@
       document.body.removeChild(ta);
     }
 
-    loadLocalState();
-    render();
-    if (gistConfig.token && gistConfig.gistId) {
-      pullFromGist(true);
+    async function initApp() {
+      try {
+        const res = await fetch('garden.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && Array.isArray(data.tasks)) {
+          DEFAULT_TASKS = data.tasks.map(t => ({
+            id: t.id,
+            season: t.group === 'fall' ? 'now' : t.group,
+            title: t.title,
+            note: t.note || '',
+            checked: false,
+            custom: false,
+            category: t.tags && t.tags.includes('lawn') ? 'lawn' : undefined
+          }));
+          if (data.year) {
+            state.year = data.year;
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load garden.json:', err);
+      }
+      state.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+      loadLocalState();
+      render();
+      if (gistConfig.token && gistConfig.gistId) {
+        pullFromGist(true);
+      }
     }
+
+    initApp();
+
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && gistConfig.token && gistConfig.gistId) {
         pullFromGist(true);
