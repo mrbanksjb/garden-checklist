@@ -73,7 +73,15 @@
       "focus": true,
       "tags": [],
       "status": "active",
-      "history": []
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": "2026-12-29",
+          "by": "joshua",
+          "minutes": null,
+          "note": ""
+        }
+      ]
     },
     {
       "id": "t29",
@@ -1051,6 +1059,12 @@
       "by": "web",
       "action": "done",
       "task": "t32"
+    },
+    {
+      "ts": "2026-12-30T03:37:12.066Z",
+      "by": "web",
+      "action": "done",
+      "task": "t30"
     }
   ]
 }
