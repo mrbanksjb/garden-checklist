@@ -1,1258 +1,1042 @@
-﻿{
-    "_about":  "Single source of truth for Joshua\u0027s garden and yard. Read GEMINI.md before editing. Never delete tasks or history.",
-    "schema_version":  1,
-    "location":  {
-                     "area":  "Woodinville / Cottage Lake, WA",
-                     "usda_zone":  "8b"
-                 },
-    "cycle_rule":  "A season cycle runs Sep 1 to Aug 31 and is named by its start year, e.g. 2026-27.",
-    "tasks":  [
-                  {
-                      "id":  "t8",
-                      "title":  "Plant remaining bulbs and lilies (planters, barrel, ground)",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "10-01..12-31",
-                      "trigger":  "Soil dry enough to dig",
-                      "note":  "Follow inventory.planter_plan. Tulip pots: tulips 8 in deep, soil, crocus 3 in deep. Drainage holes, mesh over tops for winter.",
-                      "focus":  true,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t32",
-                      "title":  "Winterize drip irrigation, hoses and spigots",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "10-15..11-30",
-                      "trigger":  "",
-                      "note":  "Drain drip tubing and emitters, store battery timers indoors, drain hoses, protect spigots. Joshua said he disconnected everything; not yet confirmed fully done.",
-                      "focus":  true,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t27",
-                      "title":  "Strawberry bed cleanup, then mulch crowns",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "11-15..12-31",
-                      "trigger":  "After a few hard frosts",
-                      "note":  "Remove dead leaves and runners, then mulch crowns (Tillamook, Albion, Hood, Chandler).",
-                      "focus":  true,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t30",
-                      "title":  "Cut potted asparagus ferns to 2 inches",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "11-01..12-31",
-                      "trigger":  "",
-                      "note":  "Trim yellowed or brown stalks and top-dress before shed shelter.",
-                      "focus":  true,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t29",
-                      "title":  "Dormant copper spray on espalier and UFO cherries",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "11-15..01-31",
-                      "trigger":  "After leaf drop, dry 24 to 48 hr window",
-                      "note":  "Apples, pears and cherries. Confirm timing and product with WSU Extension.",
-                      "focus":  true,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t2",
-                      "title":  "Move tender potted plants under frost protection",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "11-01..12-31",
-                      "trigger":  "",
-                      "note":  "Potted olive, figs, white sage, asparagus, starter plants. Hardy pots stay out.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-                                      {
-                                          "cycle":  "2026-27",
-                                          "date":  "2026-11-27",
-                                          "by":  "joshua",
-                                          "minutes":  null,
-                                          "note":  "tender plants and hardy pots handled"
-                                      }
-                                  ]
-                  },
-                  {
-                      "id":  "t28",
-                      "title":  "Wrap 4 hanging strawberry towers with frost cloth",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "11-01..12-31",
-                      "trigger":  "",
-                      "note":  "1.5 oz frost cloth, secure sleeves with bungee cords ahead of sub-28F freezes.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-                                      {
-                                          "cycle":  "2026-27",
-                                          "date":  "2026-11-27",
-                                          "by":  "joshua",
-                                          "minutes":  null,
-                                          "note":  ""
-                                      }
-                                  ]
-                  },
-                  {
-                      "id":  "t3",
-                      "title":  "Take terracotta into shed",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "11-01..12-15",
-                      "trigger":  "",
-                      "note":  "Prevents freeze-thaw cracking. Status not confirmed.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t4",
-                      "title":  "Put away insect netting",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "10-15..12-15",
-                      "trigger":  "",
-                      "note":  "Clean and store dry for spring.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-                                      {
-                                          "cycle":  "2026-27",
-                                          "date":  null,
-                                          "by":  "joshua",
-                                          "minutes":  null,
-                                          "note":  "netting put away (exact date not recorded)"
-                                      }
-                                  ]
-                  },
-                  {
-                      "id":  "g7",
-                      "title":  "Plant garlic",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "10-01..11-15",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-                                      {
-                                          "cycle":  "2026-27",
-                                          "date":  "2026-10-24",
-                                          "by":  "joshua",
-                                          "minutes":  null,
-                                          "note":  ""
-                                      }
-                                  ]
-                  },
-                  {
-                      "id":  "g9",
-                      "title":  "Plant rockery bulbs",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "10-15..12-15",
-                      "trigger":  "",
-                      "note":  "See inventory.rockery.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-                                      {
-                                          "cycle":  "2026-27",
-                                          "date":  "2026-11-24",
-                                          "by":  "joshua",
-                                          "minutes":  null,
-                                          "note":  "65 in open soil, 24 cages planted"
-                                      }
-                                  ]
-                  },
-                  {
-                      "id":  "g10",
-                      "title":  "Deer protection (net Hood bed, guard cherry trunks)",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "10-15..12-15",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-                                      {
-                                          "cycle":  "2026-27",
-                                          "date":  null,
-                                          "by":  "joshua",
-                                          "minutes":  null,
-                                          "note":  "Hood bed netted, cherry trunks guarded (exact date not recorded)"
-                                      }
-                                  ]
-                  },
-                  {
-                      "id":  "g11",
-                      "title":  "Final mow and run mower dry",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "10-15..11-30",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-                                      {
-                                          "cycle":  "2026-27",
-                                          "date":  null,
-                                          "by":  "joshua",
-                                          "minutes":  null,
-                                          "note":  "mower run dry; final mow skipped (exact date not recorded)"
-                                      }
-                                  ]
-                  },
-                  {
-                      "id":  "t7",
-                      "title":  "Winter cover crop on bare bed soil",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "09-15..10-31",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-                                      {
-                                          "cycle":  "2026-27",
-                                          "date":  null,
-                                          "by":  "joshua",
-                                          "minutes":  null,
-                                          "skipped":  true,
-                                          "note":  "dropped for 2026-27, revisit next fall"
-                                      }
-                                  ]
-                  },
-                  {
-                      "id":  "g17",
-                      "title":  "Check Albion strawberry towers",
-                      "group":  "fall",
-                      "recurrence":  "check",
-                      "window":  null,
-                      "trigger":  "",
-                      "note":  "Look at moisture and frost cloth every week or two.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ],
-                      "every_days":  10
-                  },
-                  {
-                      "id":  "t31",
-                      "title":  "Moisture and rodent check on potted figs",
-                      "group":  "fall",
-                      "recurrence":  "check",
-                      "window":  null,
-                      "trigger":  "",
-                      "note":  "Fignomenal and Olympic figs. Keep olive and Mojo mulberry on pot feet under eaves. Original list said garage figs; confirm they are the figs in the shed.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ],
-                      "every_days":  30
-                  },
-                  {
-                      "id":  "t39",
-                      "title":  "Lawn: clear matted leaves, stay off wet or frozen turf",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "11-15..02-28",
-                      "trigger":  "",
-                      "note":  "Prevents snow mold and compaction.",
-                      "focus":  false,
-                      "tags":  [
-                                   "lawn"
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t1",
-                      "title":  "Order certified seed potatoes (Yukon Gold 2 lb, Kennebec 2 lb)",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "12-01..02-28",
-                      "trigger":  "",
-                      "note":  "For 12 x 10-gal grow bags, 6 bags each, 2 pieces per bag.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t5",
-                      "title":  "Clean up vines and old growth, weed whack, trellis",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "11-01..02-28",
-                      "trigger":  "",
-                      "note":  "Sanitize beds to reduce overwintering pests.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t6",
-                      "title":  "Sheet mulch beds and paths (cardboard and wood chips)",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "11-01..03-31",
-                      "trigger":  "",
-                      "note":  "Keep chips clear of crowns.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "g12",
-                      "title":  "Mulch perennials",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "12-01..02-28",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "g13",
-                      "title":  "Pear rust sanitation: clear fallen fruit and leaves",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "11-15..02-28",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t10",
-                      "title":  "Prune and retie espalier (apples and pears)",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "01-01..02-28",
-                      "trigger":  "",
-                      "note":  "Dry window. Save UFO cherries for summer.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t11",
-                      "title":  "Prune raspberry and blackberry canes that fruited",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "01-01..03-15",
-                      "trigger":  "",
-                      "note":  "Remove spent floricanes on blackberries and summer raspberries.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t12",
-                      "title":  "Tie back the camellia",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "01-01..02-28",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t16",
-                      "title":  "Transplant forsythia",
-                      "group":  "winter",
-                      "recurrence":  "once",
-                      "window":  "01-01..02-28",
-                      "trigger":  "While dormant or at early bud swell",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t35",
-                      "title":  "Prune Ribes (jostaberry and gooseberry)",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "01-01..02-28",
-                      "trigger":  "",
-                      "note":  "Remove oldest third of canes in dormancy, aim for 8 to 10 spaced canes.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t36",
-                      "title":  "Snip spent tips on everbearing raspberries",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "02-01..03-15",
-                      "trigger":  "",
-                      "note":  "Heritage, Double Gold and Crimson Night, for a double crop.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t9",
-                      "title":  "Prune blueberries, then feed with elemental sulfur",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "02-01..03-31",
-                      "trigger":  "Soil test first",
-                      "note":  "Elemental sulfur only. No lime or aluminum sulfate.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t33",
-                      "title":  "Lime caneberry beds",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "01-01..03-31",
-                      "trigger":  "Soil test first",
-                      "note":  "Blackberries and raspberries only. Keep lime away from blueberries.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t34",
-                      "title":  "Pull winter shotweed (hairy bittercress)",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "12-01..03-15",
-                      "trigger":  "",
-                      "note":  "Hand-pull around berry beds before it sets seed.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t13",
-                      "title":  "Plan next year: seed-starting and garden calendar",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "12-15..02-15",
-                      "trigger":  "",
-                      "note":  "Map seed starts, chitting and harvest windows. Break down this year\u0027s seed-starting setup.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t14",
-                      "title":  "Start onions (overwintering onions: plant or drop)",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "01-15..03-15",
-                      "trigger":  "",
-                      "note":  "Decision pending. Onions can start early spring.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t15",
-                      "title":  "Sow poppy seeds (plant or drop)",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "02-01..03-31",
-                      "trigger":  "",
-                      "note":  "Direct sow late winter or early spring. Decision pending.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t40",
-                      "title":  "Lawn: 18-inch winter drainage test hole",
-                      "group":  "winter",
-                      "recurrence":  "annual",
-                      "window":  "12-01..02-28",
-                      "trigger":  "",
-                      "note":  "Check water table uphill of the pooling corner. Keep 10 ft from foundation and call 811.",
-                      "focus":  false,
-                      "tags":  [
-                                   "lawn"
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t24",
-                      "title":  "Fruit cage 1 of 4: layout and perimeter posts",
-                      "group":  "winter",
-                      "recurrence":  "once",
-                      "window":  null,
-                      "trigger":  "",
-                      "note":  "Before spring bud break. Materials on hand.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t48",
-                      "title":  "Fruit cage 2 of 4: top framing, ridge wire, gate",
-                      "group":  "winter",
-                      "recurrence":  "once",
-                      "window":  null,
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t20",
-                      "title":  "Put barrier under grow bags",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "03-01..04-15",
-                      "trigger":  "",
-                      "note":  "Weed fabric or pavers under potato and berry bags.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t37",
-                      "title":  "Chit, plant and hill grow-bag potatoes",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "03-20..05-31",
-                      "trigger":  "",
-                      "note":  "Late March chit. April plant 2 pieces per 10-gal bag. Hill twice.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "g2",
-                      "title":  "Strawberry drip irrigation setup",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "03-01..04-15",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "g3",
-                      "title":  "Thin the Hood bed",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "03-01..03-31",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "g4",
-                      "title":  "Fertilize lilies",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "03-15..05-15",
-                      "trigger":  "Shoots are 3 to 6 inches",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t18",
-                      "title":  "Fertilize blueberries, berries, espaliers, potted trees",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "03-01..05-31",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t19",
-                      "title":  "Pear rust treatment (Comice and Bosc)",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "03-15..05-15",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t17",
-                      "title":  "Pull out raspberry runners",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "03-01..05-31",
-                      "trigger":  "",
-                      "note":  "Keep canes confined to rows.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "g18",
-                      "title":  "Prune camellia",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "04-01..05-31",
-                      "trigger":  "After bloom",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "g5",
-                      "title":  "Sow buckwheat and sunflowers",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "04-15..06-15",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t49",
-                      "title":  "Fruit cage 3 of 4: L-shaped hardware cloth skirt and deer walls",
-                      "group":  "spring",
-                      "recurrence":  "once",
-                      "window":  null,
-                      "trigger":  "",
-                      "note":  "Pin or bury the L-apron at the base for diggers, then tension deer mesh above it.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t50",
-                      "title":  "Fruit cage 4 of 4: hang overhead bird netting",
-                      "group":  "spring",
-                      "recurrence":  "once",
-                      "window":  null,
-                      "trigger":  "After petal fall so bees can pollinate",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t41",
-                      "title":  "Lawn: edge driveway and front yard beds",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "03-01..04-30",
-                      "trigger":  "",
-                      "note":  "Cut crisp 3 to 4 in trench while soil is soft.",
-                      "focus":  false,
-                      "tags":  [
-                                   "lawn"
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t42",
-                      "title":  "Lawn: flatten mole mounds, top-dress uneven spots",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "03-01..04-30",
-                      "trigger":  "",
-                      "note":  "Level with compost and sand mix before overseeding.",
-                      "focus":  false,
-                      "tags":  [
-                                   "lawn"
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t43",
-                      "title":  "Lawn: aerate, lime if pH low, overseed upper and mid slope",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "04-01..05-31",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-                                   "lawn"
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t44",
-                      "title":  "Lawn: dig or pull creeping buttercup, dock, dandelion",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "04-15..06-30",
-                      "trigger":  "",
-                      "note":  "Pull runners in moist soil, bag them, never compost.",
-                      "focus":  false,
-                      "tags":  [
-                                   "lawn"
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t45",
-                      "title":  "Lawn: clear Himalayan blackberry and bindweed on neighbor line",
-                      "group":  "spring",
-                      "recurrence":  "annual",
-                      "window":  "03-01..05-31",
-                      "trigger":  "",
-                      "note":  "Dig root crowns, add deep edging or cardboard and wood-chip buffer.",
-                      "focus":  false,
-                      "tags":  [
-                                   "lawn"
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "g6",
-                      "title":  "Cut garlic scapes",
-                      "group":  "summer",
-                      "recurrence":  "annual",
-                      "window":  "06-01..06-20",
-                      "trigger":  "",
-                      "note":  "Around June 5.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t38",
-                      "title":  "Summer-prune UFO cherries (White Gold, Black Gold)",
-                      "group":  "summer",
-                      "recurrence":  "annual",
-                      "window":  "07-01..08-31",
-                      "trigger":  "",
-                      "note":  "Late summer pruning prevents bacterial canker.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t21",
-                      "title":  "Harvest potatoes",
-                      "group":  "summer",
-                      "recurrence":  "annual",
-                      "window":  "07-01..10-31",
-                      "trigger":  "",
-                      "note":  "Yukon Gold July, Kennebec Aug to Sept after vine dieback.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-                                      {
-                                          "cycle":  "2026-27",
-                                          "date":  "2026-10-13",
-                                          "by":  "joshua",
-                                          "minutes":  null,
-                                          "note":  "harvested, checked and stored"
-                                      }
-                                  ]
-                  },
-                  {
-                      "id":  "t22",
-                      "title":  "Weed whack perimeter",
-                      "group":  "summer",
-                      "recurrence":  "annual",
-                      "window":  "06-01..09-30",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t46",
-                      "title":  "Lawn: build no-dig woodland rain garden in pooling corner",
-                      "group":  "summer",
-                      "recurrence":  "once",
-                      "window":  "05-01..09-30",
-                      "trigger":  "",
-                      "note":  "Smother grass with cardboard and wood chips. Plant slough sedge, soft rush, ferns, dogwood.",
-                      "focus":  false,
-                      "tags":  [
-                                   "lawn"
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t47",
-                      "title":  "Lawn: fall renovation (aerate, overseed, raise cut to 3 to 3.5 in)",
-                      "group":  "fall",
-                      "recurrence":  "annual",
-                      "window":  "09-01..10-31",
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-                                   "lawn"
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "g1",
-                      "title":  "Fix mailbox garden drainage (driveway runoff)",
-                      "group":  "projects",
-                      "recurrence":  "once",
-                      "window":  null,
-                      "trigger":  "",
-                      "note":  "Mailbox garden stays empty until fixed. See driveway drainage plan (rubber speed bump diverter).",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t23",
-                      "title":  "Set up new garden beds",
-                      "group":  "projects",
-                      "recurrence":  "once",
-                      "window":  null,
-                      "trigger":  "",
-                      "note":  "Bed framing and soil fill.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t25",
-                      "title":  "Build hoop covers for melons",
-                      "group":  "projects",
-                      "recurrence":  "once",
-                      "window":  null,
-                      "trigger":  "",
-                      "note":  "Heat-retention hoops for summer melons.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "t26",
-                      "title":  "Cut the maple tree",
-                      "group":  "projects",
-                      "recurrence":  "once",
-                      "window":  null,
-                      "trigger":  "After leaf drop",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  },
-                  {
-                      "id":  "g8",
-                      "title":  "Install ollas",
-                      "group":  "projects",
-                      "recurrence":  "once",
-                      "window":  null,
-                      "trigger":  "",
-                      "note":  "",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-                                      {
-                                          "cycle":  "2026-27",
-                                          "date":  "2026-10-24",
-                                          "by":  "joshua",
-                                          "minutes":  null,
-                                          "note":  ""
-                                      }
-                                  ]
-                  },
-                  {
-                      "id":  "t51",
-                      "title":  "Elstar espalier apple tree storm damage spring recovery",
-                      "group":  "spring",
-                      "recurrence":  "once",
-                      "window":  "03-01..04-15",
-                      "trigger":  "Early spring bud swell",
-                      "note":  "Inspect the splinted lower left limb, trim stubs, trace bark gashes into vertical ovals with no wound sealant, and in early spring notch above swelling buds and train new shoots.",
-                      "focus":  false,
-                      "tags":  [
-
-                               ],
-                      "status":  "active",
-                      "history":  [
-
-                                  ]
-                  }
-              ],
-    "inventory":  {
-                      "planter_plan":  {
-                                           "source":  "Nov 24 2026 planning chat; PNG \u0027Planter plan - pots, barrel and ground\u0027 in Google Drive",
-                                           "large_planters":  {
-                                                                  "count":  4,
-                                                                  "size":  "Costco, 22 in top, 16.5 in tall",
-                                                                  "contents":  "about 25 tulips plus 16 crocus each, layered",
-                                                                  "pots":  [
-                                                                               "Van Eijk",
-                                                                               "Van Eijk",
-                                                                               "Purple Lady",
-                                                                               "Mixed: 9 Bullit, 9 Happy Generation, 8 Purple Lady"
-                                                                           ]
-                                                              },
-                                           "small_pots_14_4_in":  {
-                                                                      "count":  13,
-                                                                      "lilies_6_pots":  [
-                                                                                            "2 pots pink/white: 4 Big Blooming, 1 My Wedding, 5 Bacardi/Dizzy",
-                                                                                            "2 pots Summer Wine, 7 each",
-                                                                                            "2 pots Sunset Mix, 7 each"
-                                                                                        ],
-                                                                      "daffodils_5_pots":  "20 Tahiti, 25 Sempre Avanti, about 8 to 10 per pot",
-                                                                      "alliums_2_pots":  "Purple Sensation, 7 per pot"
-                                                                  },
-                                           "half_wine_barrel":  "9 double tiger lilies",
-                                           "in_ground":  "16 Purple Sensation, 9 Gladiator, 4 Pinball Wizard alliums",
-                                           "layering":  "Tulips about 8 in deep, soil, crocus about 3 in deep. Layered pots at least 12 in deep.",
-                                           "planted_status":  "UNKNOWN as of 2026-12-29. Joshua to confirm which pots are done."
-                                       },
-                      "rockery":  {
-                                      "total_bulbs":  167,
-                                      "open_soil":  "65 (20 hyacinths, 20 Tahiti daffodils, 25 Standard Value daffodils), confirmed",
-                                      "cages":  "102 by plan: 18 lily cages x 3 plus 6 tulip cages x 8. 24 planted cages confirmed; per-cage counts NOT confirmed.",
-                                      "planted":  "2026-11-24"
-                                  },
-                      "plants":  {
-                                     "berries":  "Strawberries (Tillamook, Albion, Hood, Chandler); raspberries (Heritage, Double Gold, Crimson Night); blackberries; blueberries; Ribes (jostaberry, gooseberry)",
-                                     "trees":  "Espalier apples and pears (Comice, Bosc); UFO cherries (White Gold, Black Gold); potted olive; figs (Fignomenal, Olympic); mulberry (Mojo)",
-                                     "other":  "Camellia, forsythia, white sage, potted asparagus, garlic, potatoes (Yukon Gold, Kennebec), maple tree to remove"
-                                 }
-                  },
-    "sensors":  [
-
-                ],
-    "alert_rules":  [
-
-                    ],
-    "sensors_about":  "Reserved for stage 2. Raw readings do NOT belong in this file; they go in data/. Each sensor entry will hold id, type, location, source, unit.",
-    "log":  [
-                {
-                    "ts":  "2026-12-29T12:00:00-08:00",
-                    "by":  "claude",
-                    "action":  "created garden.json from index.html task list and Claude Doc",
-                    "task":  null
-                },
-                {
-                    "ts":  "2026-12-29T12:10:17-08:00",
-                    "by":  "gemini",
-                    "action":  "Added task t51 for Elstar espalier apple tree storm damage spring recovery",
-                    "task":  "t51"
-                }
-            ]
+{
+  "_about": "Single source of truth for Joshua's garden and yard. Read GEMINI.md before editing. Never delete tasks or history.",
+  "schema_version": 1,
+  "location": {
+    "area": "Woodinville / Cottage Lake, WA",
+    "usda_zone": "8b"
+  },
+  "cycle_rule": "A season cycle runs Sep 1 to Aug 31 and is named by its start year, e.g. 2026-27.",
+  "tasks": [
+    {
+      "id": "t8",
+      "title": "Plant remaining bulbs and lilies (planters, barrel, ground)",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "10-01..12-31",
+      "trigger": "Soil dry enough to dig",
+      "note": "Follow inventory.planter_plan. Tulip pots: tulips 8 in deep, soil, crocus 3 in deep. Drainage holes, mesh over tops for winter.",
+      "focus": true,
+      "tags": [],
+      "status": "active",
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": "2026-12-29",
+          "by": "joshua",
+          "minutes": null,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "t32",
+      "title": "Winterize drip irrigation, hoses and spigots",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "10-15..11-30",
+      "trigger": "",
+      "note": "Drain drip tubing and emitters, store battery timers indoors, drain hoses, protect spigots. Joshua said he disconnected everything; not yet confirmed fully done.",
+      "focus": true,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t27",
+      "title": "Strawberry bed cleanup, then mulch crowns",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "11-15..12-31",
+      "trigger": "After a few hard frosts",
+      "note": "Remove dead leaves and runners, then mulch crowns (Tillamook, Albion, Hood, Chandler).",
+      "focus": true,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t30",
+      "title": "Cut potted asparagus ferns to 2 inches",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "11-01..12-31",
+      "trigger": "",
+      "note": "Trim yellowed or brown stalks and top-dress before shed shelter.",
+      "focus": true,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t29",
+      "title": "Dormant copper spray on espalier and UFO cherries",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "11-15..01-31",
+      "trigger": "After leaf drop, dry 24 to 48 hr window",
+      "note": "Apples, pears and cherries. Confirm timing and product with WSU Extension.",
+      "focus": true,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t2",
+      "title": "Move tender potted plants under frost protection",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "11-01..12-31",
+      "trigger": "",
+      "note": "Potted olive, figs, white sage, asparagus, starter plants. Hardy pots stay out.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": "2026-11-27",
+          "by": "joshua",
+          "minutes": null,
+          "note": "tender plants and hardy pots handled"
+        }
+      ]
+    },
+    {
+      "id": "t28",
+      "title": "Wrap 4 hanging strawberry towers with frost cloth",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "11-01..12-31",
+      "trigger": "",
+      "note": "1.5 oz frost cloth, secure sleeves with bungee cords ahead of sub-28F freezes.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": "2026-11-27",
+          "by": "joshua",
+          "minutes": null,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Take terracotta into shed",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "11-01..12-15",
+      "trigger": "",
+      "note": "Prevents freeze-thaw cracking. Status not confirmed.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t4",
+      "title": "Put away insect netting",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "10-15..12-15",
+      "trigger": "",
+      "note": "Clean and store dry for spring.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": null,
+          "by": "joshua",
+          "minutes": null,
+          "note": "netting put away (exact date not recorded)"
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "title": "Plant garlic",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "10-01..11-15",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": "2026-10-24",
+          "by": "joshua",
+          "minutes": null,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "g9",
+      "title": "Plant rockery bulbs",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "10-15..12-15",
+      "trigger": "",
+      "note": "See inventory.rockery.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": "2026-11-24",
+          "by": "joshua",
+          "minutes": null,
+          "note": "65 in open soil, 24 cages planted"
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "title": "Deer protection (net Hood bed, guard cherry trunks)",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "10-15..12-15",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": null,
+          "by": "joshua",
+          "minutes": null,
+          "note": "Hood bed netted, cherry trunks guarded (exact date not recorded)"
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "title": "Final mow and run mower dry",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "10-15..11-30",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": null,
+          "by": "joshua",
+          "minutes": null,
+          "note": "mower run dry; final mow skipped (exact date not recorded)"
+        }
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Winter cover crop on bare bed soil",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "09-15..10-31",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": null,
+          "by": "joshua",
+          "minutes": null,
+          "skipped": true,
+          "note": "dropped for 2026-27, revisit next fall"
+        }
+      ]
+    },
+    {
+      "id": "g17",
+      "title": "Check Albion strawberry towers",
+      "group": "fall",
+      "recurrence": "check",
+      "window": null,
+      "trigger": "",
+      "note": "Look at moisture and frost cloth every week or two.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [],
+      "every_days": 10
+    },
+    {
+      "id": "t31",
+      "title": "Moisture and rodent check on potted figs",
+      "group": "fall",
+      "recurrence": "check",
+      "window": null,
+      "trigger": "",
+      "note": "Fignomenal and Olympic figs. Keep olive and Mojo mulberry on pot feet under eaves. Original list said garage figs; confirm they are the figs in the shed.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [],
+      "every_days": 30
+    },
+    {
+      "id": "t39",
+      "title": "Lawn: clear matted leaves, stay off wet or frozen turf",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "11-15..02-28",
+      "trigger": "",
+      "note": "Prevents snow mold and compaction.",
+      "focus": false,
+      "tags": [
+        "lawn"
+      ],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t1",
+      "title": "Order certified seed potatoes (Yukon Gold 2 lb, Kennebec 2 lb)",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "12-01..02-28",
+      "trigger": "",
+      "note": "For 12 x 10-gal grow bags, 6 bags each, 2 pieces per bag.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t5",
+      "title": "Clean up vines and old growth, weed whack, trellis",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "11-01..02-28",
+      "trigger": "",
+      "note": "Sanitize beds to reduce overwintering pests.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t6",
+      "title": "Sheet mulch beds and paths (cardboard and wood chips)",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "11-01..03-31",
+      "trigger": "",
+      "note": "Keep chips clear of crowns.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "g12",
+      "title": "Mulch perennials",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "12-01..02-28",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "g13",
+      "title": "Pear rust sanitation: clear fallen fruit and leaves",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "11-15..02-28",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t10",
+      "title": "Prune and retie espalier (apples and pears)",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "01-01..02-28",
+      "trigger": "",
+      "note": "Dry window. Save UFO cherries for summer.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t11",
+      "title": "Prune raspberry and blackberry canes that fruited",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "01-01..03-15",
+      "trigger": "",
+      "note": "Remove spent floricanes on blackberries and summer raspberries.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t12",
+      "title": "Tie back the camellia",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "01-01..02-28",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t16",
+      "title": "Transplant forsythia",
+      "group": "winter",
+      "recurrence": "once",
+      "window": "01-01..02-28",
+      "trigger": "While dormant or at early bud swell",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t35",
+      "title": "Prune Ribes (jostaberry and gooseberry)",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "01-01..02-28",
+      "trigger": "",
+      "note": "Remove oldest third of canes in dormancy, aim for 8 to 10 spaced canes.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t36",
+      "title": "Snip spent tips on everbearing raspberries",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "02-01..03-15",
+      "trigger": "",
+      "note": "Heritage, Double Gold and Crimson Night, for a double crop.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t9",
+      "title": "Prune blueberries, then feed with elemental sulfur",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "02-01..03-31",
+      "trigger": "Soil test first",
+      "note": "Elemental sulfur only. No lime or aluminum sulfate.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t33",
+      "title": "Lime caneberry beds",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "01-01..03-31",
+      "trigger": "Soil test first",
+      "note": "Blackberries and raspberries only. Keep lime away from blueberries.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t34",
+      "title": "Pull winter shotweed (hairy bittercress)",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "12-01..03-15",
+      "trigger": "",
+      "note": "Hand-pull around berry beds before it sets seed.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t13",
+      "title": "Plan next year: seed-starting and garden calendar",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "12-15..02-15",
+      "trigger": "",
+      "note": "Map seed starts, chitting and harvest windows. Break down this year's seed-starting setup.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t14",
+      "title": "Start onions (overwintering onions: plant or drop)",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "01-15..03-15",
+      "trigger": "",
+      "note": "Decision pending. Onions can start early spring.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t15",
+      "title": "Sow poppy seeds (plant or drop)",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "02-01..03-31",
+      "trigger": "",
+      "note": "Direct sow late winter or early spring. Decision pending.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t40",
+      "title": "Lawn: 18-inch winter drainage test hole",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "12-01..02-28",
+      "trigger": "",
+      "note": "Check water table uphill of the pooling corner. Keep 10 ft from foundation and call 811.",
+      "focus": false,
+      "tags": [
+        "lawn"
+      ],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t24",
+      "title": "Fruit cage 1 of 4: layout and perimeter posts",
+      "group": "winter",
+      "recurrence": "once",
+      "window": null,
+      "trigger": "",
+      "note": "Before spring bud break. Materials on hand.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t48",
+      "title": "Fruit cage 2 of 4: top framing, ridge wire, gate",
+      "group": "winter",
+      "recurrence": "once",
+      "window": null,
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t20",
+      "title": "Put barrier under grow bags",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "03-01..04-15",
+      "trigger": "",
+      "note": "Weed fabric or pavers under potato and berry bags.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t37",
+      "title": "Chit, plant and hill grow-bag potatoes",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "03-20..05-31",
+      "trigger": "",
+      "note": "Late March chit. April plant 2 pieces per 10-gal bag. Hill twice.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "g2",
+      "title": "Strawberry drip irrigation setup",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "03-01..04-15",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "g3",
+      "title": "Thin the Hood bed",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "03-01..03-31",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "g4",
+      "title": "Fertilize lilies",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "03-15..05-15",
+      "trigger": "Shoots are 3 to 6 inches",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t18",
+      "title": "Fertilize blueberries, berries, espaliers, potted trees",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "03-01..05-31",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t19",
+      "title": "Pear rust treatment (Comice and Bosc)",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "03-15..05-15",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t17",
+      "title": "Pull out raspberry runners",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "03-01..05-31",
+      "trigger": "",
+      "note": "Keep canes confined to rows.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "g18",
+      "title": "Prune camellia",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "04-01..05-31",
+      "trigger": "After bloom",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "g5",
+      "title": "Sow buckwheat and sunflowers",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "04-15..06-15",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t49",
+      "title": "Fruit cage 3 of 4: L-shaped hardware cloth skirt and deer walls",
+      "group": "spring",
+      "recurrence": "once",
+      "window": null,
+      "trigger": "",
+      "note": "Pin or bury the L-apron at the base for diggers, then tension deer mesh above it.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t50",
+      "title": "Fruit cage 4 of 4: hang overhead bird netting",
+      "group": "spring",
+      "recurrence": "once",
+      "window": null,
+      "trigger": "After petal fall so bees can pollinate",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t41",
+      "title": "Lawn: edge driveway and front yard beds",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "03-01..04-30",
+      "trigger": "",
+      "note": "Cut crisp 3 to 4 in trench while soil is soft.",
+      "focus": false,
+      "tags": [
+        "lawn"
+      ],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t42",
+      "title": "Lawn: flatten mole mounds, top-dress uneven spots",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "03-01..04-30",
+      "trigger": "",
+      "note": "Level with compost and sand mix before overseeding.",
+      "focus": false,
+      "tags": [
+        "lawn"
+      ],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t43",
+      "title": "Lawn: aerate, lime if pH low, overseed upper and mid slope",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "04-01..05-31",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [
+        "lawn"
+      ],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t44",
+      "title": "Lawn: dig or pull creeping buttercup, dock, dandelion",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "04-15..06-30",
+      "trigger": "",
+      "note": "Pull runners in moist soil, bag them, never compost.",
+      "focus": false,
+      "tags": [
+        "lawn"
+      ],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t45",
+      "title": "Lawn: clear Himalayan blackberry and bindweed on neighbor line",
+      "group": "spring",
+      "recurrence": "annual",
+      "window": "03-01..05-31",
+      "trigger": "",
+      "note": "Dig root crowns, add deep edging or cardboard and wood-chip buffer.",
+      "focus": false,
+      "tags": [
+        "lawn"
+      ],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "g6",
+      "title": "Cut garlic scapes",
+      "group": "summer",
+      "recurrence": "annual",
+      "window": "06-01..06-20",
+      "trigger": "",
+      "note": "Around June 5.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t38",
+      "title": "Summer-prune UFO cherries (White Gold, Black Gold)",
+      "group": "summer",
+      "recurrence": "annual",
+      "window": "07-01..08-31",
+      "trigger": "",
+      "note": "Late summer pruning prevents bacterial canker.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t21",
+      "title": "Harvest potatoes",
+      "group": "summer",
+      "recurrence": "annual",
+      "window": "07-01..10-31",
+      "trigger": "",
+      "note": "Yukon Gold July, Kennebec Aug to Sept after vine dieback.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": "2026-10-13",
+          "by": "joshua",
+          "minutes": null,
+          "note": "harvested, checked and stored"
+        }
+      ]
+    },
+    {
+      "id": "t22",
+      "title": "Weed whack perimeter",
+      "group": "summer",
+      "recurrence": "annual",
+      "window": "06-01..09-30",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t46",
+      "title": "Lawn: build no-dig woodland rain garden in pooling corner",
+      "group": "summer",
+      "recurrence": "once",
+      "window": "05-01..09-30",
+      "trigger": "",
+      "note": "Smother grass with cardboard and wood chips. Plant slough sedge, soft rush, ferns, dogwood.",
+      "focus": false,
+      "tags": [
+        "lawn"
+      ],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t47",
+      "title": "Lawn: fall renovation (aerate, overseed, raise cut to 3 to 3.5 in)",
+      "group": "fall",
+      "recurrence": "annual",
+      "window": "09-01..10-31",
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [
+        "lawn"
+      ],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "g1",
+      "title": "Fix mailbox garden drainage (driveway runoff)",
+      "group": "projects",
+      "recurrence": "once",
+      "window": null,
+      "trigger": "",
+      "note": "Mailbox garden stays empty until fixed. See driveway drainage plan (rubber speed bump diverter).",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t23",
+      "title": "Set up new garden beds",
+      "group": "projects",
+      "recurrence": "once",
+      "window": null,
+      "trigger": "",
+      "note": "Bed framing and soil fill.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t25",
+      "title": "Build hoop covers for melons",
+      "group": "projects",
+      "recurrence": "once",
+      "window": null,
+      "trigger": "",
+      "note": "Heat-retention hoops for summer melons.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "t26",
+      "title": "Cut the maple tree",
+      "group": "projects",
+      "recurrence": "once",
+      "window": null,
+      "trigger": "After leaf drop",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    },
+    {
+      "id": "g8",
+      "title": "Install ollas",
+      "group": "projects",
+      "recurrence": "once",
+      "window": null,
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": "2026-10-24",
+          "by": "joshua",
+          "minutes": null,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "t51",
+      "title": "Elstar espalier apple tree storm damage spring recovery",
+      "group": "spring",
+      "recurrence": "once",
+      "window": "03-01..04-15",
+      "trigger": "Early spring bud swell",
+      "note": "Inspect the splinted lower left limb, trim stubs, trace bark gashes into vertical ovals with no wound sealant, and in early spring notch above swelling buds and train new shoots.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
+    }
+  ],
+  "inventory": {
+    "planter_plan": {
+      "source": "Nov 24 2026 planning chat; PNG 'Planter plan - pots, barrel and ground' in Google Drive",
+      "large_planters": {
+        "count": 4,
+        "size": "Costco, 22 in top, 16.5 in tall",
+        "contents": "about 25 tulips plus 16 crocus each, layered",
+        "pots": [
+          "Van Eijk",
+          "Van Eijk",
+          "Purple Lady",
+          "Mixed: 9 Bullit, 9 Happy Generation, 8 Purple Lady"
+        ]
+      },
+      "small_pots_14_4_in": {
+        "count": 13,
+        "lilies_6_pots": [
+          "2 pots pink/white: 4 Big Blooming, 1 My Wedding, 5 Bacardi/Dizzy",
+          "2 pots Summer Wine, 7 each",
+          "2 pots Sunset Mix, 7 each"
+        ],
+        "daffodils_5_pots": "20 Tahiti, 25 Sempre Avanti, about 8 to 10 per pot",
+        "alliums_2_pots": "Purple Sensation, 7 per pot"
+      },
+      "half_wine_barrel": "9 double tiger lilies",
+      "in_ground": "16 Purple Sensation, 9 Gladiator, 4 Pinball Wizard alliums",
+      "layering": "Tulips about 8 in deep, soil, crocus about 3 in deep. Layered pots at least 12 in deep.",
+      "planted_status": "UNKNOWN as of 2026-12-29. Joshua to confirm which pots are done."
+    },
+    "rockery": {
+      "total_bulbs": 167,
+      "open_soil": "65 (20 hyacinths, 20 Tahiti daffodils, 25 Standard Value daffodils), confirmed",
+      "cages": "102 by plan: 18 lily cages x 3 plus 6 tulip cages x 8. 24 planted cages confirmed; per-cage counts NOT confirmed.",
+      "planted": "2026-11-24"
+    },
+    "plants": {
+      "berries": "Strawberries (Tillamook, Albion, Hood, Chandler); raspberries (Heritage, Double Gold, Crimson Night); blackberries; blueberries; Ribes (jostaberry, gooseberry)",
+      "trees": "Espalier apples and pears (Comice, Bosc); UFO cherries (White Gold, Black Gold); potted olive; figs (Fignomenal, Olympic); mulberry (Mojo)",
+      "other": "Camellia, forsythia, white sage, potted asparagus, garlic, potatoes (Yukon Gold, Kennebec), maple tree to remove"
+    }
+  },
+  "sensors": [],
+  "alert_rules": [],
+  "sensors_about": "Reserved for stage 2. Raw readings do NOT belong in this file; they go in data/. Each sensor entry will hold id, type, location, source, unit.",
+  "log": [
+    {
+      "ts": "2026-12-29T12:00:00-08:00",
+      "by": "claude",
+      "action": "created garden.json from index.html task list and Claude Doc",
+      "task": null
+    },
+    {
+      "ts": "2026-12-29T12:10:17-08:00",
+      "by": "gemini",
+      "action": "Added task t51 for Elstar espalier apple tree storm damage spring recovery",
+      "task": "t51"
+    },
+    {
+      "ts": "2026-12-30T03:12:24.508Z",
+      "by": "web",
+      "action": "done",
+      "task": "t8"
+    }
+  ]
 }
