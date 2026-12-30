@@ -1,977 +1,368 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PNW Garden &amp; Orchard Seasonal Checklist</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f6f7f4;
-      color: #1e2923;
-    }
-    .task-card {
-      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.18s ease;
-    }
-    .task-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(24, 42, 32, 0.06);
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Garden and Yard</title>
 <style>
-  /* Base dark theme */
-  body {
-    background-color: #111613 !important;
-    color: #e5ece8 !important;
-  }
-
-  /* Override light backgrounds (cards, headers, checked rows) */
-  .bg-white,
-  [class*="bg-gray-"],
-  [class*="bg-slate-"],
-  [class*="bg-stone-"],
-  [class*="bg-neutral-"],
-  [class*="bg-zinc-"],
-  [class*="bg-[#f"],
-  [class*="bg-[#e"] {
-    background-color: #1b241f !important;
-    color: #e5ece8 !important;
-    border-color: #2f3f36 !important;
-  }
-
-  /* Slightly lighter surface for section headers & checked rows */
-  .bg-gray-50,
-  .bg-slate-50,
-  .bg-stone-50,
-  .bg-gray-100,
-  .bg-slate-100,
-  .bg-stone-100,
-  .bg-neutral-100,
-  .bg-zinc-100 {
-    background-color: #243029 !important;
-  }
-
-  /* Borders & dividers */
-  .border,
-  [class*="border-gray-"],
-  [class*="border-slate-"],
-  [class*="border-stone-"],
-  [class*="border-neutral-"],
-  [class*="border-zinc-"],
-  .divide-y > * {
-    border-color: #2f3f36 !important;
-  }
-
-  /* Force all dark/custom text classes to light */
-  [class*="text-gray-"],
-  [class*="text-slate-"],
-  [class*="text-stone-"],
-  [class*="text-neutral-"],
-  [class*="text-zinc-"],
-  [class*="text-[#1"],
-  [class*="text-[#2"],
-  [class*="text-[#3"],
-  [class*="text-[#4"],
-  [class*="text-[#5"],
-  [class*="text-[#6"] {
-    color: #c2cfc7 !important;
-  }
-
-  /* Keep headings and task titles bright white */
-  h1, h2, h3, h4,
-  label,
-  strong,
-  .font-semibold,
-  .font-bold,
-  .font-medium {
-    color: #f0f5f2 !important;
-  }
-
-  /* Inputs, textareas & selects */
-  input,
-  textarea,
-  select {
-    background-color: #111613 !important;
-    color: #f0f5f2 !important;
-    border-color: #3a4d42 !important;
-  }
-
-  input::placeholder,
-  textarea::placeholder {
-    color: #7d8f84 !important;
-  }
-
-/* Distinct surface & left accent for section headers */
-  section > div:first-child {
-    background-color: #24332a !important;
-    border-bottom: 1px solid #3a5244 !important;
-    border-left: 4px solid #68b684 !important;
-    padding-top: 1rem !important;
-    padding-bottom: 1rem !important;
-  }
-
-  /* Stronger section header typography */
-  section h2,
-  section h3 {
-    font-size: 1.15rem !important;
-    letter-spacing: 0.015em !important;
-    color: #9de0b2 !important;
-  }
-
-  /* Softer contrast for the section subtitle */
-  section > div:first-child p {
-    color: #a8bdb1 !important;
-    font-size: 0.85rem !important;
-  }
-
-  /* Make the section progress bar track visible again */
-  section > div:first-child .rounded-full {
-    background-color: #141c17 !important;
-    border: 1px solid #3a5244 !important;
-  }
-
-  /* Slightly tone down task title brightness so headers lead the eye */
-  section label,
-  section .font-medium {
-    color: #dce5e0 !important;
-  }  
+  :root{--bg:#111613;--card:#1b241f;--card2:#243029;--line:#2f3f36;--text:#e5ece8;--dim:#9fb2a7;--accent:#68b684;--warn:#e8b04a;--bad:#e07a6a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:60px}
+  header{background:linear-gradient(135deg,#233d2e,#3a634b);padding:16px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 12px}
+  h1{margin:0;font-size:22px}
+  .sub{color:#cfe6d7;font-size:13px;margin-top:2px}
+  .bar{height:8px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar>div{height:100%;background:#6ee7a0;width:0}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  button,select,input,textarea{font:inherit;color:var(--text)}
+  button{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+  button.primary{background:var(--accent);color:#0b1a11;border-color:var(--accent);font-weight:600}
+  button.pill.on{background:#2f5a40;border-color:var(--accent)}
+  button.mini{padding:2px 7px;font-size:13px;color:var(--dim)}
+  button.mini.on{color:var(--warn)}
+  input[type=text],input[type=password],select,textarea{background:#0e1310;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+  .controls{margin:14px 0;display:flex;flex-direction:column;gap:10px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+  section>h2{margin:0;padding:12px 14px;font-size:16px;background:var(--card2);border-left:4px solid var(--accent);display:flex;justify-content:space-between}
+  section>h2 span{color:var(--dim);font-weight:400;font-size:13px}
+  .task{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+  .task.done{opacity:.55}
+  .task.done .t{text-decoration:line-through}
+  .task input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:#4fb37a;flex:none}
+  .body{flex:1;min-width:0}
+  .t{font-weight:600}
+  .m{color:var(--dim);font-size:12.5px;margin-top:2px}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);margin-right:5px;color:var(--dim)}
+  .tag.over{color:var(--bad);border-color:var(--bad)}
+  .tag.now{color:var(--warn);border-color:var(--warn)}
+  .tag.trig{color:#8fc7ff;border-color:#37597a}
+  .acts{display:flex;gap:2px;flex:none;align-items:flex-start}
+  .empty{padding:24px;text-align:center;color:var(--dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--dim);font-weight:500}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+  .modal.open{display:flex}
+  .modal .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;max-width:460px;width:100%;max-height:90vh;overflow:auto}
+  .modal label{display:block;font-size:12px;color:var(--dim);margin:10px 0 3px}
+  #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--line);padding:9px 14px;border-radius:10px;display:none;z-index:30}
+  .badge{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.12)}
+  a{color:#8fc7ff}
 </style>
 </head>
-<body class="min-h-screen pb-16">
-  <!-- Header -->
-  <header class="bg-gradient-to-br from-[#233d2e] via-[#2d4f3b] to-[#3a634b] text-white shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <div class="flex flex-wrap items-center gap-2 text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-1">
-            <i data-lucide="sprout" class="w-4 h-4"></i>
-            <span>Cottage Lake, WA · Zone 8b</span>
-            <span class="mx-1">•</span>
-            <span id="season-year-badge">Season 2026–2027</span>
-            <span id="sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-emerald-100 border border-white/15 normal-case tracking-normal">
-              <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <span id="sync-label">Saved Locally</span>
-            </span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Garden &amp; Orchard Checklist</h1>
-          <p class="text-emerald-100/85 text-sm mt-1">Seasonal master board — check off tasks as you go, sync via GitHub Gist or JSON, and reset each year.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-add-open" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm shadow-sm transition">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Add Task</span>
-          </button>
-          <button id="btn-sync-open" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/15 transition">
-            <i data-lucide="cloud" class="w-4 h-4"></i>
-            <span>Sync / Backup</span>
-          </button>
-          <button id="btn-export-open" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/15 transition">
-            <i data-lucide="copy" class="w-4 h-4"></i>
-            <span>Copy List</span>
-          </button>
-          <button id="btn-reset-open" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-400/90 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition">
-            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-            <span>New Season Reset</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Overall Progress Bar -->
-      <div class="mt-6 bg-black/20 rounded-xl p-4 border border-white/10">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-sm mb-2">
-          <div class="font-medium text-emerald-50">
-            Overall Progress: <span id="overall-count" class="font-bold text-white">0 / 50</span> completed
-          </div>
-          <div class="flex items-center gap-3">
-            <span id="now-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30">
-              <i data-lucide="flame" class="w-3.5 h-3.5"></i>
-              <span id="now-remaining">0</span> Right Now
-            </span>
-            <span id="overall-pct" class="font-bold text-emerald-200">0%</span>
-          </div>
-        </div>
-        <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
-          <div id="overall-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
+<body>
+<header><div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <h1>Garden and Yard</h1>
+      <div class="sub"><span id="cycle"></span> · <span id="where"></span></div>
     </div>
-  </header>
-
-  <!-- Main Controls & Content -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 mt-6">
-    <!-- Filter & Search Bar -->
-    <div class="bg-white rounded-xl border border-stone-200/90 shadow-sm p-3.5 sm:p-4 mb-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- Season Filter Pills -->
-        <div id="filter-pills" class="flex flex-wrap items-center gap-1.5">
-          <button data-filter="all" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[#233d2e] text-white transition">All</button>
-          <button data-filter="now" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Right Now (Nov–Dec)</button>
-          <button data-filter="winter" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Winter (Jan–Feb)</button>
-          <button data-filter="spring" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Spring (Mar–May)</button>
-          <button data-filter="summer" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Summer (Jun–Sep)</button>
-          <button data-filter="projects" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Projects</button>
-          <button data-filter="lawn" type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Lawn Only</button>
-        </div>
-
-        <!-- Search & Hide Completed -->
-        <div class="flex items-center gap-2.5">
-          <div class="relative flex-1 md:w-52">
-            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="search-input" type="text" placeholder="Filter tasks..." class="w-full pl-9 pr-3 py-1.5 text-sm bg-stone-50 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" />
-          </div>
-          <label class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-stone-600 cursor-pointer select-none whitespace-nowrap">
-            <input id="hide-completed" type="checkbox" class="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600" />
-            <span>Pending only</span>
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sections Container -->
-    <div id="sections-container" class="space-y-6"></div>
-
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden bg-white rounded-xl border border-stone-200 p-10 text-center">
-      <i data-lucide="check-circle-2" class="w-10 h-10 text-emerald-600 mx-auto mb-2"></i>
-      <h3 class="text-base font-semibold text-stone-800">No matching tasks</h3>
-      <p class="text-sm text-stone-500 mt-1">Try clearing your search filter or unchecking "Pending only".</p>
-    </div>
-  </main>
-
-  <!-- Add Task Modal -->
-  <div id="modal-add" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-bold text-stone-900">Add Garden Task</h2>
-        <button id="btn-add-close" type="button" class="text-stone-400 hover:text-stone-600 p-1 rounded-lg">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <form id="form-add-task" class="space-y-4">
-        <div>
-          <label for="input-task-title" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1">Task Description</label>
-          <input id="input-task-title" type="text" required placeholder="e.g., Apply copper spray to espalier apples" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" />
-        </div>
-        <div>
-          <label for="input-task-season" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1">Season / Group</label>
-          <select id="input-task-season" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600">
-            <option value="now">Right Now — Late Fall / Early Winter (Nov–Dec)</option>
-            <option value="winter">Winter Dormant (Jan–Feb)</option>
-            <option value="spring">Spring Prep &amp; Planting (Mar–May)</option>
-            <option value="summer">Summer Care &amp; Harvest (Jun–Sep)</option>
-            <option value="projects">Projects &amp; Infrastructure (Year-Round)</option>
-          </select>
-        </div>
-        <div>
-          <label for="input-task-note" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 mb-1">Optional Note</label>
-          <input id="input-task-note" type="text" placeholder="e.g., Target dry 48-hr window" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button id="btn-add-cancel" type="button" class="px-4 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 rounded-lg">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-[#233d2e] hover:bg-[#2d4f3b] rounded-lg">Save Task</button>
-        </div>
-      </form>
+    <div class="row">
+      <span class="badge" id="sync">Loading...</span>
+      <button id="btn-add" class="primary">Add task</button>
+      <button id="btn-settings">Settings</button>
     </div>
   </div>
+  <div class="row" style="justify-content:space-between;margin-top:12px;font-size:14px">
+    <div><b id="count">0 / 0</b> done this season</div>
+    <div><span class="badge" id="focus-count">0 focus</span></div>
+  </div>
+  <div class="bar"><div id="bar"></div></div>
+</div></header>
 
-  <!-- Sync & Backup Modal -->
-  <div id="modal-sync" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-stone-200 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-3">
-        <div class="flex items-center gap-2 text-emerald-800">
-          <i data-lucide="cloud" class="w-5 h-5"></i>
-          <h2 class="text-lg font-bold text-stone-900">Sync &amp; Backup</h2>
-        </div>
-        <button id="btn-sync-close" type="button" class="text-stone-400 hover:text-stone-600 p-1 rounded-lg">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- Option A: Automatic GitHub Gist Sync -->
-      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 mb-4">
-        <div class="flex items-center justify-between mb-1">
-          <h3 class="text-sm font-bold text-stone-900">1. Automatic Cross-Device Sync (Private GitHub Gist)</h3>
-          <span id="gist-status-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200 text-stone-700">Not Configured</span>
-        </div>
-        <p class="text-xs text-stone-600 mb-3">
-          Store your checkmarks in a secret GitHub Gist so your phone and laptop auto-sync without a server. Your token stays strictly in this browser's local storage.
-        </p>
-        <div class="space-y-2.5">
-          <div>
-            <label for="input-gist-token" class="block text-[11px] font-semibold uppercase tracking-wide text-stone-600 mb-1">GitHub Personal Access Token (<code>gist</code> scope)</label>
-            <input id="input-gist-token" type="password" placeholder="ghp_... or github_pat_..." class="w-full px-3 py-1.5 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" />
-          </div>
-          <div>
-            <label for="input-gist-id" class="block text-[11px] font-semibold uppercase tracking-wide text-stone-600 mb-1">Gist ID (leave blank on 1st device to auto-create)</label>
-            <input id="input-gist-id" type="text" placeholder="e.g., a1b2c3d4e5f6..." class="w-full px-3 py-1.5 text-sm border border-stone-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-600" />
-          </div>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button id="btn-gist-connect" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-[#233d2e] hover:bg-[#2d4f3b] rounded-lg">Save &amp; Sync Now</button>
-            <button id="btn-gist-pull" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium text-stone-700 bg-white border border-stone-300 hover:bg-stone-100 rounded-lg">Pull Latest</button>
-            <button id="btn-gist-disconnect" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg ml-auto">Disconnect</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Option B: Manual JSON Export / Import -->
-      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
-        <h3 class="text-sm font-bold text-stone-900 mb-1">2. Manual JSON Backup &amp; Restore</h3>
-        <p class="text-xs text-stone-600 mb-3">Download a portable JSON snapshot of your checkmarks and custom tasks, or restore from a saved file.</p>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-backup-json" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 rounded-lg">
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Export JSON</span>
-          </button>
-          <label class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 rounded-lg cursor-pointer">
-            <i data-lucide="upload" class="w-4 h-4"></i>
-            <span>Import JSON</span>
-            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
-          </label>
-        </div>
-      </div>
+<main class="wrap">
+  <div class="controls">
+    <div class="row" id="pills"></div>
+    <div class="row">
+      <input id="search" type="text" placeholder="Filter tasks..." style="flex:1;min-width:160px" />
+      <label class="row" style="gap:5px"><input id="pending" type="checkbox" /> Pending only</label>
+      <label class="row" style="gap:5px"><input id="dropped" type="checkbox" /> Show dropped</label>
     </div>
   </div>
+  <div id="content"></div>
+</main>
 
-  <!-- Reset Season Modal -->
-  <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200">
-      <div class="flex items-center justify-between mb-3">
-        <div class="flex items-center gap-2 text-amber-700">
-          <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
-          <h2 class="text-lg font-bold text-stone-900">Reset for New Season / Year</h2>
-        </div>
-        <button id="btn-reset-close" type="button" class="text-stone-400 hover:text-stone-600 p-1 rounded-lg">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <p class="text-sm text-stone-600 mb-4">Uncheck tasks to reuse this board for the next growing cycle. Your custom-added tasks stay intact.</p>
-      <div class="space-y-2.5 mb-5">
-        <label class="block text-xs font-semibold uppercase tracking-wide text-stone-600">Scope to Reset</label>
-        <select id="select-reset-scope" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg bg-white">
-          <option value="all">All Seasons (Full Annual Reset &amp; Advance Year)</option>
-          <option value="now">Right Now (Nov–Dec) only</option>
-          <option value="winter">Winter Dormant (Jan–Feb) only</option>
-          <option value="spring">Spring (Mar–May) only</option>
-          <option value="summer">Summer (Jun–Sep) only</option>
-          <option value="projects">Projects &amp; Infrastructure only</option>
-        </select>
-      </div>
-      <div class="flex justify-end gap-2">
-        <button id="btn-reset-cancel" type="button" class="px-4 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 rounded-lg">Cancel</button>
-        <button id="btn-reset-confirm" type="button" class="px-4 py-2 text-sm font-semibold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg">Reset Selected</button>
-      </div>
-    </div>
-  </div>
+<div class="modal" id="m-add"><div class="box">
+  <h3 style="margin-top:0">Add task</h3>
+  <label>What</label><input id="a-title" type="text" />
+  <label>Group</label>
+  <select id="a-group"><option value="fall">Fall (Sep to Dec)</option><option value="winter">Winter (Jan to Feb)</option><option value="spring">Spring (Mar to May)</option><option value="summer">Summer (Jun to Aug)</option><option value="projects">Projects</option></select>
+  <label>Repeats</label>
+  <select id="a-rec"><option value="annual">Every year</option><option value="once">One time</option><option value="check">Recurring check</option></select>
+  <label>Best window, optional (MM-DD..MM-DD, e.g. 03-01..03-31)</label><input id="a-win" type="text" />
+  <label>Only after, optional (e.g. soil test first)</label><input id="a-trig" type="text" />
+  <label>Note, optional</label><input id="a-note" type="text" />
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button id="a-cancel">Cancel</button><button id="a-save" class="primary">Save</button></div>
+</div></div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-stone-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
-    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
-    <span id="toast-msg">Saved</span>
-  </div>
+<div class="modal" id="m-set"><div class="box">
+  <h3 style="margin-top:0">Settings</h3>
+  <p style="font-size:13px;color:var(--dim)">Saving checkmarks writes to <code>garden.json</code> in the repo. Create a fine-grained GitHub token limited to this one repo with Contents: read and write. It stays in this browser only.</p>
+  <label>GitHub token</label><input id="s-token" type="password" placeholder="github_pat_..." />
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button id="s-clear">Remove token</button><button id="s-close">Close</button><button id="s-save" class="primary">Save</button></div>
+</div></div>
+<div id="toast"></div>
 
-  <script>
-    const STORAGE_KEY = 'pnw_garden_checklist_v1';
-    const GIST_CFG_KEY = 'pnw_garden_gist_cfg_v1';
-    const GIST_FILENAME = 'pnw-garden-checklist-state.json';
+<script>
+/*PURE-START*/
+const GROUPS=[['fall','Fall (Sep to Dec)'],['winter','Winter (Jan to Feb)'],['spring','Spring (Mar to May)'],['summer','Summer (Jun to Aug)'],['projects','Projects']];
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function cycleOf(ds){const p=ds.split('-').map(Number);const s=p[1]>=9?p[0]:p[0]-1;return s+'-'+String(s+1).slice(2)}
+function daysBetween(a,b){return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000)}
+function entryCycle(h){return h.cycle||(h.date?cycleOf(h.date):null)}
+function resolveWindow(t,cycle){
+  if(!t.window)return null;
+  const sy=parseInt(cycle,10),pr=t.window.split('..');
+  const f=md=>(parseInt(md.slice(0,2),10)>=9?sy:sy+1)+'-'+md;
+  return {from:f(pr[0]),to:f(pr[1])};
+}
+function lastDated(t){
+  const d=(t.history||[]).filter(h=>h.date&&!h.skipped).map(h=>h.date).sort();
+  return d.length?d[d.length-1]:null;
+}
+function statusOf(t,today,cycle){
+  if(t.status==='dropped')return 'dropped';
+  const hist=t.history||[];
+  if(t.recurrence==='check'){
+    const l=lastDated(t);
+    return l&&daysBetween(l,today)<(t.every_days||30)?'done':'open';
+  }
+  if(t.recurrence==='once')return hist.length?'done':'open';
+  const h=hist.filter(x=>entryCycle(x)===cycle);
+  if(!h.length)return 'open';
+  return h.every(x=>x.skipped)?'skipped':'done';
+}
+function timing(t,today,cycle){
+  const w=resolveWindow(t,cycle);
+  if(!w)return null;
+  if(today>w.to)return 'overdue';
+  if(today>=w.from)return 'now';
+  return 'later';
+}
+/*PURE-END*/
 
-    const SEASONS = [
-      {
-        id: 'now',
-        title: 'Right Now — Late Fall / Early Winter (Nov–Dec)',
-        subtitle: 'Active priority: pre-orders, frost shelter & fall bed prep',
-        badgeClass: 'bg-amber-100 text-amber-900 border-amber-200',
-        accentBar: 'bg-amber-500',
-        icon: 'flame'
-      },
-      {
-        id: 'winter',
-        title: 'Winter Dormant (Jan–Feb)',
-        subtitle: 'Structural pruning, soil pH & annual planning',
-        badgeClass: 'bg-sky-100 text-sky-900 border-sky-200',
-        accentBar: 'bg-sky-500',
-        icon: 'snowflake'
-      },
-      {
-        id: 'spring',
-        title: 'Spring Prep & Planting (Mar–May)',
-        subtitle: 'Planting, feeding, disease prevention & grow bag setup',
-        badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-200',
-        accentBar: 'bg-emerald-600',
-        icon: 'sprout'
-      },
-      {
-        id: 'summer',
-        title: 'Summer Care & Harvest (Jun–Sep)',
-        subtitle: 'Harvesting & property upkeep',
-        badgeClass: 'bg-lime-100 text-lime-900 border-lime-200',
-        accentBar: 'bg-lime-600',
-        icon: 'sun'
-      },
-      {
-        id: 'projects',
-        title: 'Projects & Infrastructure (Year-Round)',
-        subtitle: 'Multi-season builds & larger yard improvements',
-        badgeClass: 'bg-stone-100 text-stone-800 border-stone-200',
-        accentBar: 'bg-stone-500',
-        icon: 'hammer'
-      }
-    ];
+const REPO='mrbanksjb/garden-checklist',PATH='garden.json',TOKEN_KEY='garden_gh_token_v2';
+const $=id=>document.getElementById(id);
+let data=null,sha=null,token='',queue=Promise.resolve();
+const ui={filter:'all',search:'',pending:false,dropped:false};
+const today=iso(new Date()),cycle=cycleOf(today);
+try{token=localStorage.getItem(TOKEN_KEY)||''}catch(e){}
 
-    let DEFAULT_TASKS = [];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)}
+function setSync(m){$('sync').textContent=m}
+function b64dec(s){const bin=atob(s.replace(/\n/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+function b64enc(s){const b=new TextEncoder().encode(s);let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin)}
+const api=`https://api.github.com/repos/${REPO}/contents/${PATH}`;
+const hdr=()=>({Authorization:'Bearer '+token,Accept:'application/vnd.github+json'});
 
-    let state = {
-      year: 2026,
-      filter: 'all',
-      search: '',
-      hideCompleted: false,
-      tasks: []
-    };
+async function fetchFresh(){
+  if(token){
+    const r=await fetch(api,{headers:hdr(),cache:'no-store'});
+    if(!r.ok)throw new Error('GitHub '+r.status);
+    const j=await r.json();
+    return {d:JSON.parse(b64dec(j.content)),sha:j.sha};
+  }
+  const r=await fetch(PATH+'?'+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('Could not load '+PATH);
+  return {d:await r.json(),sha:null};
+}
+async function load(){
+  try{
+    const f=await fetchFresh();data=f.d;sha=f.sha;
+    setSync(token?'Synced':'Read only (no token)');
+  }catch(e){setSync('Load error');toast(e.message)}
+  render();
+}
 
-    let gistConfig = { token: '', gistId: '' };
-
-    function setSyncStatus(mode, text) {
-      const dot = document.getElementById('sync-dot');
-      const label = document.getElementById('sync-label');
-      if (!dot || !label) return;
-      if (mode === 'synced') {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
-      } else if (mode === 'saving') {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse';
-      } else if (mode === 'error') {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400';
-      } else {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300';
-      }
-      label.textContent = text;
+// Apply fn locally right away, then replay it on the freshest file and commit.
+function mutate(action,taskId,fn){
+  if(!token){toast('Add a GitHub token in Settings to save changes');return}
+  fn(data);render();
+  queue=queue.then(async()=>{
+    setSync('Saving...');
+    for(let i=0;i<3;i++){
+      try{
+        const f=await fetchFresh();
+        fn(f.d);
+        f.d.log=(f.d.log||[]).concat([{ts:new Date().toISOString(),by:'web',action,task:taskId}]).slice(-150);
+        const r=await fetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},hdr()),
+          body:JSON.stringify({message:'garden: '+action+(taskId?' ['+taskId+']':'')+' (web)',content:b64enc(JSON.stringify(f.d,null,2)+'\n'),sha:f.sha})});
+        if(r.ok){const j=await r.json();sha=j.content.sha;data=f.d;setSync('Synced');render();return}
+        if(r.status!==409&&r.status!==422)throw new Error('GitHub '+r.status);
+      }catch(e){if(i===2){setSync('Save failed');toast('Save failed: '+e.message);return}}
     }
+  });
+}
+const find=(d,id)=>d.tasks.find(t=>t.id===id);
 
-    function updateGistModalStatus() {
-      const pill = document.getElementById('gist-status-pill');
-      if (!pill) return;
-      if (gistConfig.token && gistConfig.gistId) {
-        pill.textContent = 'Connected (' + gistConfig.gistId.slice(0, 7) + '…)';
-        pill.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
-      } else if (gistConfig.token) {
-        pill.textContent = 'Token Ready';
-        pill.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
-      } else {
-        pill.textContent = 'Not Configured';
-        pill.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200 text-stone-700';
-      }
-    }
-
-    function mergeTasks(savedYear, savedTasks) {
-      state.year = savedYear || 2026;
-      const checkedById = new Map(savedTasks.map(t => [t.id, !!t.checked]));
-      const syncedDefaults = DEFAULT_TASKS.map(d => ({
-        ...d,
-        checked: checkedById.has(d.id) ? checkedById.get(d.id) : d.checked
-      }));
-      const customTasks = savedTasks.filter(t => t.custom);
-      state.tasks = [...customTasks, ...syncedDefaults];
-    }
-
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.tasks)) {
-            mergeTasks(parsed.year, parsed.tasks);
-          }
-        }
-        const cfgRaw = localStorage.getItem(GIST_CFG_KEY);
-        if (cfgRaw) {
-          const cfg = JSON.parse(cfgRaw);
-          if (cfg && typeof cfg === 'object') {
-            gistConfig = { token: cfg.token || '', gistId: cfg.gistId || '' };
-          }
-        }
-      } catch (e) {}
-    }
-
-    function saveLocalState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          year: state.year,
-          tasks: state.tasks,
-          updated_at: new Date().toISOString()
-        }));
-      } catch (e) {}
-    }
-
-    function saveGistConfig() {
-      try {
-        localStorage.setItem(GIST_CFG_KEY, JSON.stringify(gistConfig));
-      } catch (e) {}
-      updateGistModalStatus();
-    }
-
-    async function pullFromGist(silent = false) {
-      if (!gistConfig.token || !gistConfig.gistId) return false;
-      setSyncStatus('saving', 'Syncing Gist...');
-      try {
-        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistConfig.gistId)}`, {
-          headers: {
-            'Authorization': `Bearer ${gistConfig.token}`,
-            'Accept': 'application/vnd.github+json'
-          },
-          cache: 'no-store'
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const gist = await res.json();
-        const fileObj = gist.files && gist.files[GIST_FILENAME];
-        if (fileObj && fileObj.content) {
-          const parsed = JSON.parse(fileObj.content);
-          if (parsed && Array.isArray(parsed.tasks)) {
-            mergeTasks(parsed.year, parsed.tasks);
-            saveLocalState();
-            render();
-          }
-        }
-        setSyncStatus('synced', 'Gist Synced');
-        if (!silent) showToast('Pulled latest from GitHub Gist');
-        return true;
-      } catch (err) {
-        setSyncStatus('error', 'Gist Sync Error');
-        if (!silent) showToast('Could not pull from Gist — check token & Gist ID');
-        return false;
+function setDone(id,on){
+  mutate(on?'done':'undo',id,d=>{
+    const t=find(d,id);if(!t)return;
+    t.history=t.history||[];
+    if(on){
+      const dup=t.history.some(h=>entryCycle(h)===cycle&&h.date===today);
+      if(!dup)t.history.push({cycle,date:today,by:'joshua',minutes:null,note:''});
+    }else{
+      for(let i=t.history.length-1;i>=0;i--){
+        if(t.recurrence==='once'||entryCycle(t.history[i])===cycle||t.recurrence==='check'){t.history.splice(i,1);break}
       }
     }
+  });
+}
+function skipSeason(id){
+  mutate('skip season',id,d=>{const t=find(d,id);if(!t)return;t.history=t.history||[];
+    if(!t.history.some(h=>entryCycle(h)===cycle))t.history.push({cycle,date:null,by:'joshua',minutes:null,skipped:true,note:'skipped this season'})});
+}
+function logMinutes(id){
+  const v=prompt('Minutes it took (leave blank to cancel)');
+  if(v===null||v.trim()==='')return;
+  const n=Math.round(Number(v));if(!(n>0)){toast('Enter a number');return}
+  mutate('log minutes',id,d=>{const t=find(d,id);if(!t||!t.history||!t.history.length)return;
+    const e=t.history.slice().reverse().find(h=>h.date&&!h.skipped)||t.history[t.history.length-1];e.minutes=n});
+}
+function toggleFocus(id){
+  const t=find(data,id);const v=!(t&&t.focus);
+  mutate(v?'focus on':'focus off',id,d=>{const x=find(d,id);if(x)x.focus=v});
+}
+function dropTask(id){
+  if(!confirm('Mark this task as dropped? It stays in the file and can be restored.'))return;
+  mutate('drop',id,d=>{const t=find(d,id);if(t)t.status='dropped'});
+}
+function restoreTask(id){mutate('restore',id,d=>{const t=find(d,id);if(t)t.status='active'})}
 
-    async function pushToGist(silent = true) {
-      if (!gistConfig.token) {
-        setSyncStatus('local', 'Saved Locally');
-        return false;
-      }
-      setSyncStatus('saving', 'Saving to Gist...');
-      const content = JSON.stringify({
-        year: state.year,
-        tasks: state.tasks,
-        updated_at: new Date().toISOString()
-      }, null, 2);
+function matches(t){
+  if(ui.search){const h=(t.title+' '+(t.note||'')+' '+(t.trigger||'')).toLowerCase();if(!h.includes(ui.search))return false}
+  return true;
+}
+function taskHtml(t){
+  const st=statusOf(t,today,cycle),tm=timing(t,today,cycle),w=resolveWindow(t,cycle);
+  const ld=lastDated(t),lastEntry=(t.history||[]).filter(h=>h.date&&!h.skipped).slice(-1)[0];
+  let meta='';
+  if(st==='open'&&tm==='overdue')meta+='<span class="tag over">past window</span>';
+  else if(st==='open'&&tm==='now')meta+='<span class="tag now">in window</span>';
+  if(st==='skipped')meta+='<span class="tag">skipped this season</span>';
+  if(t.trigger)meta+=`<span class="tag trig">${esc(t.trigger)}</span>`;
+  if(t.recurrence==='check')meta+=`<span class="tag">every ${t.every_days} days</span>`;
+  if(t.recurrence==='once')meta+='<span class="tag">one time</span>';
+  if(w)meta+=`<span class="tag">${esc(t.window.replace('..',' to '))}</span>`;
+  const last=ld?`Last done ${ld}${lastEntry&&lastEntry.minutes?' · '+lastEntry.minutes+' min':''}`:'';
+  const checked=(st==='done'||st==='skipped')?'checked':'';
+  const dropped=t.status==='dropped';
+  return `<div class="task ${st==='done'||st==='skipped'||dropped?'done':''}">
+    ${dropped?'':`<input type="checkbox" data-a="chk" data-id="${esc(t.id)}" ${checked}>`}
+    <div class="body"><div class="t">${esc(t.title)}</div>
+      <div class="m">${meta}</div>
+      ${t.note?`<div class="m">${esc(t.note)}</div>`:''}
+      ${last?`<div class="m">${esc(last)}</div>`:''}</div>
+    <div class="acts">
+      ${dropped?`<button class="mini" data-a="restore" data-id="${esc(t.id)}">restore</button>`:`
+      <button class="mini ${t.focus?'on':''}" title="Focus" data-a="focus" data-id="${esc(t.id)}">★</button>
+      ${st==='done'?`<button class="mini" title="Log minutes" data-a="min" data-id="${esc(t.id)}">min</button>`:''}
+      ${st==='open'&&t.recurrence==='annual'?`<button class="mini" title="Skip this season" data-a="skip" data-id="${esc(t.id)}">skip</button>`:''}
+      <button class="mini" title="Drop" data-a="drop" data-id="${esc(t.id)}">✕</button>`}
+    </div></div>`;
+}
+function section(title,list,sub){
+  if(!list.length)return '';
+  return `<section><h2>${esc(title)}<span>${esc(sub||'')}</span></h2>${list.map(taskHtml).join('')}</section>`;
+}
+function historyHtml(){
+  const rows=data.tasks.filter(t=>(t.history||[]).length).map(t=>{
+    const by={};(t.history||[]).forEach(h=>{const c=entryCycle(h)||'?';(by[c]=by[c]||[]).push(h)});
+    const cells=Object.keys(by).sort().reverse().map(c=>{
+      const txt=by[c].map(h=>h.skipped?'skipped':((h.date||'date unknown')+(h.minutes?' · '+h.minutes+' min':''))).join(', ');
+      return `<div><b>${esc(c)}</b> ${esc(txt)}</div>`;
+    }).join('');
+    const mins=t.history.map(h=>h.minutes).filter(Boolean);
+    const avg=mins.length?Math.round(mins.reduce((a,b)=>a+b,0)/mins.length)+' min avg':'';
+    return `<tr><td>${esc(t.title)}</td><td>${cells}</td><td>${esc(avg)}</td></tr>`;
+  });
+  if(!rows.length)return '<div class="empty">No history yet. Check something off and it shows up here.</div>';
+  return `<section><h2>History<span>every time a task was done</span></h2><table><tr><th>Task</th><th>Seasons</th><th>Time</th></tr>${rows.join('')}</table></section>`;
+}
+function render(){
+  if(!data){$('content').innerHTML='<div class="empty">Loading...</div>';return}
+  $('cycle').textContent='Season '+cycle;
+  $('where').textContent=(data.location&&data.location.area||'')+(data.location&&data.location.usda_zone?' · Zone '+data.location.usda_zone:'');
+  const active=data.tasks.filter(t=>t.status!=='dropped');
+  const countable=active.filter(t=>t.recurrence!=='check');
+  const done=countable.filter(t=>{const s=statusOf(t,today,cycle);return s==='done'||s==='skipped'}).length;
+  const pct=countable.length?Math.round(done/countable.length*100):0;
+  $('count').textContent=done+' / '+countable.length;
+  $('bar').style.width=pct+'%';
+  const fcount=active.filter(t=>t.focus&&statusOf(t,today,cycle)==='open').length;
+  $('focus-count').textContent=fcount+' focus';
 
-      try {
-        if (!gistConfig.gistId) {
-          const res = await fetch('https://api.github.com/gists', {
-            method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${gistConfig.token}`,
-              'Accept': 'application/vnd.github+json',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              description: 'PNW Garden & Orchard Checklist State',
-              public: false,
-              files: {
-                [GIST_FILENAME]: { content }
-              }
-            })
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const created = await res.json();
-          gistConfig.gistId = created.id;
-          document.getElementById('input-gist-id').value = created.id;
-          saveGistConfig();
-        } else {
-          const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistConfig.gistId)}`, {
-            method: 'PATCH',
-            headers: {
-              'Authorization': `Bearer ${gistConfig.token}`,
-              'Accept': 'application/vnd.github+json',
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              files: {
-                [GIST_FILENAME]: { content }
-              }
-            })
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-        }
-        setSyncStatus('synced', 'Gist Synced');
-        if (!silent) showToast('Synced to GitHub Gist');
-        return true;
-      } catch (err) {
-        setSyncStatus('error', 'Gist Offline (Saved Locally)');
-        if (!silent) showToast('Gist sync failed — check token permissions');
-        return false;
-      }
+  const pills=[['all','All'],['now','Now'],['fall','Fall'],['winter','Winter'],['spring','Spring'],['summer','Summer'],['projects','Projects'],['lawn','Lawn'],['history','History'],['inventory','Inventory']];
+  $('pills').innerHTML=pills.map(p=>`<button class="pill ${ui.filter===p[0]?'on':''}" data-a="filter" data-id="${p[0]}">${p[1]}</button>`).join('');
+
+  const c=$('content');
+  if(ui.filter==='history'){c.innerHTML=historyHtml();return}
+  if(ui.filter==='inventory'){c.innerHTML=`<section><h2>Inventory<span>read by both AIs</span></h2><div style="padding:12px 14px"><pre style="white-space:pre-wrap;margin:0;font-size:12.5px">${esc(JSON.stringify(data.inventory,null,2))}</pre></div></section>`;return}
+
+  let list=data.tasks.filter(t=>(ui.dropped||t.status!=='dropped')&&matches(t));
+  if(ui.pending)list=list.filter(t=>{const s=statusOf(t,today,cycle);return s==='open'});
+  if(ui.filter==='lawn')list=list.filter(t=>(t.tags||[]).includes('lawn'));
+  let html='';
+  if(ui.filter==='now'){
+    list=list.filter(t=>{const s=statusOf(t,today,cycle);if(s!=='open')return false;const tm=timing(t,today,cycle);return t.focus||tm==='now'||tm==='overdue'||t.recurrence==='check'});
+    const fo=list.filter(t=>t.focus),rest=list.filter(t=>!t.focus);
+    html=section('Focus',fo,'starred')+section('In window or past it',rest);
+  }else{
+    if(ui.filter==='all'){
+      const fo=list.filter(t=>t.focus&&statusOf(t,today,cycle)==='open');
+      html+=section('Focus',fo,'starred, still open');
     }
-
-    function persistChange() {
-      saveLocalState();
-      pushToGist(true);
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-msg');
-      toastMsg.textContent = msg;
-      toast.classList.remove('hidden');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function render() {
-      const total = state.tasks.length;
-      const done = state.tasks.filter(t => t.checked).length;
-      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-      const nowRemaining = state.tasks.filter(t => t.season === 'now' && !t.checked).length;
-
-      document.getElementById('season-year-badge').textContent = `Season ${state.year}–${state.year + 1}`;
-      document.getElementById('overall-count').textContent = `${done} / ${total}`;
-      document.getElementById('overall-pct').textContent = `${pct}%`;
-      document.getElementById('overall-bar').style.width = `${pct}%`;
-      document.getElementById('now-remaining').textContent = nowRemaining;
-
-      document.querySelectorAll('.filter-pill').forEach(btn => {
-        const active = btn.getAttribute('data-filter') === state.filter;
-        btn.className = active
-          ? 'filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[#233d2e] text-white transition'
-          : 'filter-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-stone-100 text-stone-700 hover:bg-stone-200 transition';
-      });
-
-      const container = document.getElementById('sections-container');
-      const query = state.search.trim().toLowerCase();
-      let renderedAny = false;
-      let html = '';
-
-      SEASONS.forEach(season => {
-        if (state.filter !== 'all' && state.filter !== 'lawn' && state.filter !== season.id) return;
-
-        const allInSeason = state.tasks.filter(t => {
-          if (t.season !== season.id) return false;
-          if (state.filter === 'lawn' && t.category !== 'lawn') return false;
-          return true;
-        });
-        if (state.filter === 'lawn' && allInSeason.length === 0) return;
-
-        const seasonDone = allInSeason.filter(t => t.checked).length;
-        const seasonPct = allInSeason.length > 0 ? Math.round((seasonDone / allInSeason.length) * 100) : 0;
-
-        const visible = allInSeason.filter(t => {
-          if (state.hideCompleted && t.checked) return false;
-          if (query) {
-            const hay = `${t.title} ${t.note || ''}`.toLowerCase();
-            if (!hay.includes(query)) return false;
-          }
-          return true;
-        });
-
-        if (visible.length === 0 && (query || state.hideCompleted)) return;
-        renderedAny = true;
-
-        html += `
-          <section class="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-stone-50/60">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-md border ${season.badgeClass}">
-                    <i data-lucide="${season.icon}" class="w-3.5 h-3.5"></i>
-                  </span>
-                  <h2 class="text-base sm:text-lg font-bold text-stone-900">${escapeHtml(season.title)}</h2>
-                </div>
-                <p class="text-xs sm:text-sm text-stone-500 mt-0.5 ml-8">${escapeHtml(season.subtitle)}</p>
-              </div>
-              <div class="flex items-center gap-3 ml-8 sm:ml-0">
-                <div class="text-xs font-semibold text-stone-600 whitespace-nowrap">${seasonDone} / ${allInSeason.length}</div>
-                <div class="w-24 h-2 bg-stone-200 rounded-full overflow-hidden">
-                  <div class="h-full ${season.accentBar} rounded-full transition-all duration-300" style="width: ${seasonPct}%"></div>
-                </div>
-              </div>
-            </div>
-            <div class="divide-y divide-stone-100">
-              ${visible.length === 0 ? `
-                <div class="p-6 text-center text-sm text-stone-400">No tasks in this section yet.</div>
-              ` : visible.map(task => `
-                <div class="task-card px-5 py-3.5 flex items-start justify-between gap-3 ${task.checked ? 'bg-stone-50/70 opacity-65' : 'bg-white'}">
-                  <label class="flex items-start gap-3.5 cursor-pointer flex-1 select-none">
-                    <input
-                      type="checkbox"
-                      data-toggle-id="${escapeHtml(task.id)}"
-                      ${task.checked ? 'checked' : ''}
-                      class="mt-0.5 w-5 h-5 rounded border-stone-300 text-emerald-700 focus:ring-emerald-600 cursor-pointer shrink-0"
-                    />
-                    <div class="min-w-0">
-                      <div class="text-sm sm:text-[15px] font-medium ${task.checked ? 'line-through text-stone-500' : 'text-stone-900'}">
-                        ${escapeHtml(task.title)}
-                      </div>
-                      ${task.note ? `<div class="text-xs text-stone-500 mt-0.5">${escapeHtml(task.note)}</div>` : ''}
-                    </div>
-                  </label>
-                  ${task.custom ? `
-                    <button type="button" data-delete-id="${escapeHtml(task.id)}" title="Remove custom task" class="text-stone-400 hover:text-red-600 p-1 rounded-md transition shrink-0">
-                      <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
-                  ` : ''}
-                </div>
-              `).join('')}
-            </div>
-          </section>
-        `;
-      });
-
-      container.innerHTML = html;
-      document.getElementById('empty-state').classList.toggle('hidden', renderedAny);
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
-    }
-
-    document.getElementById('sections-container').addEventListener('change', (e) => {
-      const id = e.target.getAttribute('data-toggle-id');
-      if (!id) return;
-      const task = state.tasks.find(t => t.id === id);
-      if (task) {
-        task.checked = e.target.checked;
-        render();
-        persistChange();
-      }
+    GROUPS.forEach(g=>{
+      if(['fall','winter','spring','summer','projects'].includes(ui.filter)&&ui.filter!==g[0])return;
+      const gl=list.filter(t=>t.group===g[0]);
+      const d=gl.filter(t=>{const s=statusOf(t,today,cycle);return s==='done'||s==='skipped'}).length;
+      html+=section(g[1],gl,d+' / '+gl.length);
     });
+  }
+  c.innerHTML=html||'<div class="empty">No matching tasks.</div>';
+}
 
-    document.getElementById('sections-container').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-delete-id]');
-      if (!btn) return;
-      const id = btn.getAttribute('data-delete-id');
-      state.tasks = state.tasks.filter(t => t.id !== id);
-      render();
-      persistChange();
-      showToast('Custom task removed');
-    });
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,id=b.dataset.id;
+  if(a==='filter'){ui.filter=id;render()}
+  else if(a==='focus')toggleFocus(id);
+  else if(a==='min')logMinutes(id);
+  else if(a==='skip')skipSeason(id);
+  else if(a==='drop')dropTask(id);
+  else if(a==='restore')restoreTask(id);
+});
+document.addEventListener('change',e=>{
+  const b=e.target.closest('[data-a="chk"]');
+  if(b)setDone(b.dataset.id,b.checked);
+});
+$('search').addEventListener('input',e=>{ui.search=e.target.value.trim().toLowerCase();render()});
+$('pending').addEventListener('change',e=>{ui.pending=e.target.checked;render()});
+$('dropped').addEventListener('change',e=>{ui.dropped=e.target.checked;render()});
 
-    document.getElementById('filter-pills').addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-pill');
-      if (!btn) return;
-      state.filter = btn.getAttribute('data-filter');
-      render();
-    });
-
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      state.search = e.target.value;
-      render();
-    });
-
-    document.getElementById('hide-completed').addEventListener('change', (e) => {
-      state.hideCompleted = e.target.checked;
-      render();
-    });
-
-    const modalAdd = document.getElementById('modal-add');
-    document.getElementById('btn-add-open').addEventListener('click', () => {
-      modalAdd.classList.remove('hidden');
-      document.getElementById('input-task-title').focus();
-    });
-    ['btn-add-close', 'btn-add-cancel'].forEach(id => {
-      document.getElementById(id).addEventListener('click', () => modalAdd.classList.add('hidden'));
-    });
-
-    document.getElementById('form-add-task').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('input-task-title').value.trim();
-      const season = document.getElementById('input-task-season').value;
-      const note = document.getElementById('input-task-note').value.trim();
-      if (!title) return;
-
-      state.tasks.unshift({
-        id: 'custom_' + Date.now(),
-        season,
-        title,
-        note,
-        checked: false,
-        custom: true
-      });
-      render();
-      persistChange();
-      e.target.reset();
-      modalAdd.classList.add('hidden');
-      showToast('Task added');
-    });
-
-    const modalSync = document.getElementById('modal-sync');
-    document.getElementById('btn-sync-open').addEventListener('click', () => {
-      document.getElementById('input-gist-token').value = gistConfig.token;
-      document.getElementById('input-gist-id').value = gistConfig.gistId;
-      updateGistModalStatus();
-      modalSync.classList.remove('hidden');
-    });
-    document.getElementById('btn-sync-close').addEventListener('click', () => modalSync.classList.add('hidden'));
-
-    document.getElementById('btn-gist-connect').addEventListener('click', async () => {
-      const token = document.getElementById('input-gist-token').value.trim();
-      const gistId = document.getElementById('input-gist-id').value.trim();
-      if (!token) {
-        showToast('Enter a GitHub Personal Access Token first');
-        return;
-      }
-      gistConfig = { token, gistId };
-      saveGistConfig();
-      if (gistId) {
-        await pullFromGist(false);
-      } else {
-        await pushToGist(false);
-      }
-    });
-
-    document.getElementById('btn-gist-pull').addEventListener('click', async () => {
-      await pullFromGist(false);
-    });
-
-    document.getElementById('btn-gist-disconnect').addEventListener('click', () => {
-      gistConfig = { token: '', gistId: '' };
-      document.getElementById('input-gist-token').value = '';
-      document.getElementById('input-gist-id').value = '';
-      saveGistConfig();
-      setSyncStatus('local', 'Saved Locally');
-      showToast('Disconnected from GitHub Gist');
-    });
-
-    document.getElementById('btn-backup-json').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ year: state.year, tasks: state.tasks }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `garden-checklist-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('JSON backup exported');
-    });
-
-    document.getElementById('input-import-json').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result));
-          if (!parsed || !Array.isArray(parsed.tasks)) throw new Error('Invalid format');
-          mergeTasks(parsed.year, parsed.tasks);
-          render();
-          persistChange();
-          modalSync.classList.add('hidden');
-          showToast('Checklist restored from JSON');
-        } catch (err) {
-          showToast('Invalid JSON backup file');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-
-    const modalReset = document.getElementById('modal-reset');
-    document.getElementById('btn-reset-open').addEventListener('click', () => modalReset.classList.remove('hidden'));
-    ['btn-reset-close', 'btn-reset-cancel'].forEach(id => {
-      document.getElementById(id).addEventListener('click', () => modalReset.classList.add('hidden'));
-    });
-
-    document.getElementById('btn-reset-confirm').addEventListener('click', () => {
-      const scope = document.getElementById('select-reset-scope').value;
-      state.tasks.forEach(t => {
-        if (scope === 'all' || t.season === scope) {
-          t.checked = false;
-        }
-      });
-      if (scope === 'all') {
-        state.year += 1;
-      }
-      render();
-      persistChange();
-      modalReset.classList.add('hidden');
-      showToast(scope === 'all' ? `Reset for Season ${state.year}–${state.year + 1}` : 'Season tasks reset');
-    });
-
-    document.getElementById('btn-export-open').addEventListener('click', () => {
-      const lines = [`Garden & Orchard Checklist (${state.year}–${state.year + 1})`, ''];
-      SEASONS.forEach(s => {
-        const items = state.tasks.filter(t => t.season === s.id);
-        if (!items.length) return;
-        lines.push(`## ${s.title}`);
-        items.forEach(t => {
-          lines.push(`${t.checked ? '[x]' : '[ ]'} ${t.title}${t.note ? ` — ${t.note}` : ''}`);
-        });
-        lines.push('');
-      });
-      const text = lines.join('\n');
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast('Checklist copied to clipboard');
-        }).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    });
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Checklist copied to clipboard');
-      } catch (e) {
-        showToast('Could not copy automatically');
-      }
-      document.body.removeChild(ta);
-    }
-
-    async function initApp() {
-      try {
-        const res = await fetch('garden.json');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (data && Array.isArray(data.tasks)) {
-          DEFAULT_TASKS = data.tasks.map(t => ({
-            id: t.id,
-            season: t.group === 'fall' ? 'now' : t.group,
-            title: t.title,
-            note: t.note || '',
-            checked: false,
-            custom: false,
-            category: t.tags && t.tags.includes('lawn') ? 'lawn' : undefined
-          }));
-          if (data.year) {
-            state.year = data.year;
-          }
-        }
-      } catch (err) {
-        console.error('Failed to load garden.json:', err);
-      }
-      state.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
-      loadLocalState();
-      render();
-      if (gistConfig.token && gistConfig.gistId) {
-        pullFromGist(true);
-      }
-    }
-
-    initApp();
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && gistConfig.token && gistConfig.gistId) {
-        pullFromGist(true);
-      }
-    });
-  </script>
+$('btn-add').onclick=()=>$('m-add').classList.add('open');
+$('a-cancel').onclick=()=>$('m-add').classList.remove('open');
+$('a-save').onclick=()=>{
+  const title=$('a-title').value.trim();if(!title)return;
+  const win=$('a-win').value.trim();
+  if(win&&!/^\d\d-\d\d\.\.\d\d-\d\d$/.test(win)){toast('Window format is MM-DD..MM-DD');return}
+  const rec=$('a-rec').value;
+  const nt={id:'u'+Date.now().toString(36),title,group:$('a-group').value,recurrence:rec,window:win||null,
+    trigger:$('a-trig').value.trim(),note:$('a-note').value.trim(),focus:false,tags:[],status:'active',history:[]};
+  if(rec==='check')nt.every_days=14;
+  mutate('add task',nt.id,d=>{if(!find(d,nt.id))d.tasks.push(JSON.parse(JSON.stringify(nt)))});
+  ['a-title','a-win','a-trig','a-note'].forEach(i=>$(i).value='');
+  $('m-add').classList.remove('open');
+};
+$('btn-settings').onclick=()=>{$('s-token').value=token;$('m-set').classList.add('open')};
+$('s-close').onclick=()=>$('m-set').classList.remove('open');
+$('s-save').onclick=()=>{token=$('s-token').value.trim();try{localStorage.setItem(TOKEN_KEY,token)}catch(e){}$('m-set').classList.remove('open');load()};
+$('s-clear').onclick=()=>{token='';try{localStorage.removeItem(TOKEN_KEY)}catch(e){}$('s-token').value='';$('m-set').classList.remove('open');load()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data)load()});
+load();
+</script>
 </body>
 </html>

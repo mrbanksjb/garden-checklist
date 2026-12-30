@@ -3,6 +3,10 @@
 ## Project Overview
 This repository contains the PNW Garden & Orchard Seasonal Checklist (GitHub Pages static web app `index.html`) and the single source of truth database `garden.json`.
 
+## Hard rules
+- Checkmarks are history entries in garden.json, written by the web page through the GitHub contents API. There is no Gist sync. Do not add Gist code back.
+- The web page commits to main on its own, so always git pull before editing.
+
 ## Core Conventions for `garden.json`
 - **Single Source of Truth**: `garden.json` tracks all garden tasks, inventory, sensors, and history log.
 - **Task Structure**:
