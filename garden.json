@@ -1005,6 +1005,19 @@
       "tags": [],
       "status": "active",
       "history": []
+    },
+    {
+      "id": "umydimhli",
+      "title": "Check Elstar splint",
+      "group": "winter",
+      "recurrence": "once",
+      "window": null,
+      "trigger": "",
+      "note": "",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
     }
   ],
   "inventory": {
@@ -1093,6 +1106,12 @@
       "by": "web",
       "action": "done",
       "task": "t31"
+    },
+    {
+      "ts": "2027-01-01T21:39:13.023Z",
+      "by": "web",
+      "action": "add task",
+      "task": "umydimhli"
     }
   ]
 }
