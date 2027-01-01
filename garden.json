@@ -149,7 +149,15 @@
       "focus": false,
       "tags": [],
       "status": "active",
-      "history": []
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": "2027-01-01",
+          "by": "joshua",
+          "minutes": null,
+          "note": ""
+        }
+      ]
     },
     {
       "id": "t4",
@@ -1065,6 +1073,12 @@
       "by": "web",
       "action": "done",
       "task": "t30"
+    },
+    {
+      "ts": "2027-01-01T21:03:12.260Z",
+      "by": "web",
+      "action": "done",
+      "task": "t3"
     }
   ]
 }
