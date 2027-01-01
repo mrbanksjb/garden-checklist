@@ -294,7 +294,7 @@
       "window": null,
       "trigger": "",
       "note": "Look at moisture and frost cloth every week or two.",
-      "focus": false,
+      "focus": true,
       "tags": [],
       "status": "active",
       "history": [],
@@ -1118,6 +1118,12 @@
       "by": "web",
       "action": "focus on",
       "task": "umydimhli"
+    },
+    {
+      "ts": "2027-01-01T21:39:51.861Z",
+      "by": "web",
+      "action": "focus on",
+      "task": "g17"
     }
   ]
 }
