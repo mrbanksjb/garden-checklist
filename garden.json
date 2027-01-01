@@ -913,7 +913,7 @@
       "window": "09-01..10-31",
       "trigger": "",
       "note": "",
-      "focus": false,
+      "focus": true,
       "tags": [
         "lawn"
       ],
@@ -1130,6 +1130,12 @@
       "by": "web",
       "action": "focus on",
       "task": "t39"
+    },
+    {
+      "ts": "2027-01-01T21:40:02.513Z",
+      "by": "web",
+      "action": "focus on",
+      "task": "t47"
     }
   ]
 }
