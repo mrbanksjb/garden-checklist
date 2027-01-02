@@ -99,7 +99,7 @@
           "cycle": "2026-27",
           "date": "2027-01-01",
           "by": "joshua",
-          "minutes": null,
+          "minutes": 30,
           "note": ""
         }
       ]
@@ -1168,6 +1168,12 @@
       "ts": "2027-01-02T03:27:17.192Z",
       "by": "web",
       "action": "done",
+      "task": "t29"
+    },
+    {
+      "ts": "2027-01-02T03:27:38.143Z",
+      "by": "web",
+      "action": "log minutes",
       "task": "t29"
     }
   ]
