@@ -1018,6 +1018,19 @@
       "tags": [],
       "status": "active",
       "history": []
+    },
+    {
+      "id": "umydufzs6",
+      "title": "Copper spray apples and pears at silver tip",
+      "group": "winter",
+      "recurrence": "annual",
+      "window": "02-15..03-15",
+      "trigger": "Buds at silver tip, dry 24 hr",
+      "note": "Liqui-Cop, 5 tsp per gallon. Stop if green tip reaches 1/2 inch.",
+      "focus": false,
+      "tags": [],
+      "status": "active",
+      "history": []
     }
   ],
   "inventory": {
@@ -1136,6 +1149,12 @@
       "by": "web",
       "action": "focus on",
       "task": "t47"
+    },
+    {
+      "ts": "2027-01-02T03:10:04.850Z",
+      "by": "web",
+      "action": "add task",
+      "task": "umydufzs6"
     }
   ]
 }
