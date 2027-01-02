@@ -94,7 +94,15 @@
       "focus": true,
       "tags": [],
       "status": "active",
-      "history": []
+      "history": [
+        {
+          "cycle": "2026-27",
+          "date": "2027-01-01",
+          "by": "joshua",
+          "minutes": null,
+          "note": ""
+        }
+      ]
     },
     {
       "id": "t2",
@@ -1155,6 +1163,12 @@
       "by": "web",
       "action": "add task",
       "task": "umydufzs6"
+    },
+    {
+      "ts": "2027-01-02T03:27:17.192Z",
+      "by": "web",
+      "action": "done",
+      "task": "t29"
     }
   ]
 }
